@@ -93,15 +93,17 @@
     'Hungry? Two meals are on us',
     'Registrations close 20 January'
   ];
-  const cloud = $('#cloud'), thought = $('#thought');
+  // one on the phone button, one by the logo on wide screens
+  const clouds = $$('.cloud'), show = on => clouds.forEach(c => c.classList.toggle('on', on));
   let next = 0, timer;
   function think() {
     clearTimeout(timer);
-    cloud.classList.remove('on');
+    show(false);
     timer = setTimeout(() => {
-      thought.textContent = THOUGHTS[next++ % THOUGHTS.length];
-      cloud.classList.add('on');
-      timer = setTimeout(() => { cloud.classList.remove('on'); timer = setTimeout(think, 1800); }, 3800);
+      const line = THOUGHTS[next++ % THOUGHTS.length];
+      clouds.forEach(c => { c.lastElementChild.textContent = line; });
+      show(true);
+      timer = setTimeout(() => { show(false); timer = setTimeout(think, 1800); }, 3800);
     }, 260);
   }
   timer = setTimeout(think, 1500);

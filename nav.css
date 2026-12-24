@@ -13,12 +13,34 @@
 @media (hover: hover) { .tabs-in a:not([aria-current]):hover { background: #FFE69C; } }
 /* wide: the bar's logo sits to the left of the strip and its sign to the right */
 @media (min-width: 761px) {
-  .bar-on .tabs { transform: translateX(190px); max-width: calc(100vw - var(--side) * 2 - 92px - 190px - 168px); }
+  .tabs { transform: translateX(219px); max-width: calc(100vw - var(--side) * 2 - 92px - 219px - 168px); }
+  .tabs a { padding: 0 10px; }
+  /* the logo is always there; the sign next to Menu still waits until the first screen has gone */
+  .bar { transform: none; visibility: visible; pointer-events: none; }
+  .bar .btn { pointer-events: auto; transition: transform .35s var(--ui), visibility .35s; }
+  .bar:not(.on) .btn { transform: translateY(-90px); visibility: hidden; }
+  /* lower than the tabs, so there is room to sit on it */
+  .bar-mark { position: relative; height: 34px; margin-top: 12px; padding: 1px 38px 1px 8px; pointer-events: auto; }
+  .sitter { position: absolute; right: 5px; top: -28px; width: 28.5px; height: 35.3px; fill: #000; overflow: visible; pointer-events: none; }
+  html:not(.still) .leg { transform-origin: 22px 41px; animation: swing 1.5s ease-in-out infinite alternate; }
+  html:not(.still) .leg + .leg { animation-delay: -.8s; }
+  /* the thought trails down beside the logo to a cloud under the nav */
+  .bar-mark .cloud { left: calc(100% - 100px); top: calc(100% + 17px); bottom: auto; width: 230px; height: 60px; font-size: 14px; font-weight: 700; transform: translateY(-12px) scale(.3); transform-origin: 48% -70%; }
+  html:not(.still) .rules h2 { top: clamp(146px, 19.5vh, 170px); }
 }
+/* laptops: tighter, so every section still fits beside the Summary button */
+@media (min-width: 761px) and (max-width: 1400px) { .tabs a { padding: 0 6px; font-size: 14px; } }
+@keyframes swing { from { transform: rotate(7deg); } to { transform: rotate(-7deg); } }
+
+/* what the character is thinking */
+.cloud { position: absolute; display: grid; place-items: center; padding: 0 12px; line-height: 1.2; text-align: center; text-wrap: balance; white-space: normal; pointer-events: none; opacity: 0; transition: transform .2s ease-in, opacity .14s .04s; }
+.cloud.on.on { opacity: 1; transform: none; transition: transform .4s var(--land), opacity .1s; }
+.cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cloud span { position: relative; }
 /* phones: the logo, the Menu button and a way down, all the time */
 .down { display: none; }
 @media (max-width: 760px) {
-  .tabs, .bar .btn { display: none; }
+  .tabs, .bar .btn, .bar-mark :is(.sitter, .cloud) { display: none; }
   .bar { transform: none; visibility: visible; pointer-events: none; }
   .bar-mark { pointer-events: auto; }
   .down { position: fixed; z-index: 8; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50%; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; font: 700 15px/1 var(--mono); color: var(--ink); white-space: nowrap; background: var(--yellow); border: 3px solid var(--ink); border-radius: 4px; cursor: pointer; transition: transform .3s var(--ui), visibility .3s; }
@@ -30,10 +52,7 @@
   .hopper .air, .hopper.up .rest { display: none; }
   .hopper.up .air { display: inline; }
   /* what it is thinking, beside its head */
-  .cloud { position: absolute; left: 58px; bottom: calc(100% + 5px); width: min(196px, calc(50vw + 9px)); height: 52px; display: grid; place-items: center; padding: 0 12px; font-size: 12.5px; line-height: 1.2; text-align: center; text-wrap: balance; white-space: normal; pointer-events: none; opacity: 0; transform: translate(-8px, 8px) scale(.3); transform-origin: -6% 85%; transition: transform .2s ease-in, opacity .14s .04s; }
-  .cloud.on { opacity: 1; transform: none; transition: transform .4s var(--land), opacity .1s; }
-  .cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .cloud span { position: relative; }
+  .down .cloud { left: 58px; bottom: calc(100% + 5px); width: min(196px, calc(50vw + 9px)); height: 52px; font-size: 12.5px; transform: translate(-8px, 8px) scale(.3); transform-origin: -6% 85%; }
   /* the footer is the end of the page */
   .down.end { transform: translateY(130px); visibility: hidden; }
   .cue { display: none; }
