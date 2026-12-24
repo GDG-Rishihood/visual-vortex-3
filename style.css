@@ -18,7 +18,12 @@ a { color: inherit; }
 .btn span { display: block; padding: 15px 28px; background: var(--pink); border: 3px solid var(--ink); border-radius: 4px; font-weight: 700; font-size: 18px; line-height: 1.2; white-space: nowrap; transition: transform .15s var(--ui); }
 .btn:active span { transform: translateY(6px); }
 .btn-sm span { padding: 10px 16px; font-size: 16px; }
-@media (hover: hover) { .btn:hover:not(:active) span { transform: translateY(2px); } }
+/* Not open yet: a flat paper sign, not something to press */
+.btn:not([href]) { padding: 0; background: none; }
+.btn:not([href]) span { background: #fff; transform: none; }
+.btn b { font-weight: inherit; }
+@media (max-width: 760px) { .btn:not([href]) span { font-size: 16px; padding: 14px 12px; } .btn-sm b { display: none; } .btn-sm:not([href]) span::first-letter { text-transform: uppercase; } }
+@media (hover: hover) { .btn[href]:hover:not(:active) span { transform: translateY(2px); } }
 
 /* Bar: arrives once the hero has gone down the hole */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 3vw, 36px); transform: translateY(-110%); visibility: hidden; transition: transform .35s var(--ui), visibility .35s; }

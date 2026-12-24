@@ -1,4 +1,4 @@
-/* Paste the Unstop page here. Every Register button uses it. */
+/* Paste the Unstop page here when registrations open. Every "opening soon" sign then becomes a Register button. */
 const REGISTER_URL = '';
 
 const $ = s => document.querySelector(s);
@@ -10,7 +10,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-if (REGISTER_URL) $$('[data-register]').forEach(a => { a.href = REGISTER_URL; });
+if (REGISTER_URL) $$('[data-register]').forEach(a => { a.href = REGISTER_URL; a.firstElementChild.textContent = a.dataset.register; });
 
 /* Sticker lettering: white layer below, black layer above, so an outline never cuts into its neighbour */
 $$('[data-letters]').forEach((line, row) => {
@@ -123,6 +123,7 @@ function frame(time) {
   first = false;
   if (near(vortex)) { layout(); draw(time); }
   if (window.aboutFrame) aboutFrame(time, k);
+  if (window.lastFrame) lastFrame(time, k);
   requestAnimationFrame(frame);
 }
 
