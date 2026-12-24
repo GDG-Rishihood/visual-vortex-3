@@ -118,7 +118,7 @@
     if (!asked && near($('#join'))) { asked = true; $$('.print img').forEach(i => { i.loading = 'eager'; }); }
     if (!near(last)) { fresh = true; return; }
     // the last screen holds still while the next scene slides over it
-    const r = last.getBoundingClientRect(), to = clamp(-r.top / (r.height - 2 * innerHeight));
+    const r = travel(last), to = clamp(r.at / (r.height - 2 * innerHeight));
     q = fresh ? to : lerp(q, to, k); fresh = false; now = time;
     render();
   };

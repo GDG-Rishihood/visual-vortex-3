@@ -112,6 +112,26 @@ const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.t
 const target = () => progress(vortex);
 const near = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
+/* The "in short" cards. When a scene has played, it holds still while its card scrolls up over it,
+   then carries on into the next one. travel() is the scroll position with that pause taken out. */
+const cards = $$('.sum').map(el => ({ el, sec: el.parentElement }));
+function pause() {
+  for (const { el, sec } of cards) {
+    const h = el.offsetHeight, css = getComputedStyle(sec), n = v => parseFloat(css.getPropertyValue(v));
+    sec.style.setProperty('--h', h + 'px');
+    sec.over = 1 + n('--over');
+    sec.pause = reduced.matches ? 0 : h + n('--gap') * (sec.offsetHeight - h) / (n('--base') + n('--gap'));
+  }
+}
+function travel(el) {
+  const r = el.getBoundingClientRect(), wait = el.pause || 0, height = r.height - wait;
+  const end = height - (el.over || 1) * innerHeight, at = -r.top;
+  return { at: at <= end ? at : Math.max(end, at - wait), height, bottom: r.bottom };
+}
+pause();
+new ResizeObserver(pause).observe(document.body);
+cards.forEach(c => new ResizeObserver(pause).observe(c.el));
+
 /* Scenes that stay pinned while you scroll. draw(u) gets the distance scrolled into the section, in screens. */
 const scenes = [];
 const foot = $('#contact');
@@ -119,7 +139,7 @@ function pinned(el, screens, draw) {
   let u = 0, fresh = true;
   scenes.push((time, k) => {
     if (!near(el)) { fresh = true; return; }
-    const to = -el.getBoundingClientRect().top / (el.offsetHeight / screens);
+    const r = travel(el), to = r.at / (r.height / screens);
     u = fresh ? to : lerp(u, to, k); fresh = false;
     draw(u, time);
   });
@@ -135,7 +155,8 @@ function frame(time) {
   first = false;
   if (near(vortex)) { layout(); draw(time); }
   // the footer has its own sign, so the bar makes room for it
-  bar.classList.toggle('on', p > .2 && foot.getBoundingClientRect().top > -40);
+  const full = p > .2 && foot.getBoundingClientRect().top > -40;
+  bar.classList.toggle('on', full); root.classList.toggle('bar-on', full);
   if (window.aboutFrame) aboutFrame(time, k);
   if (window.lastFrame) lastFrame(time, k);
   if (window.challengeFrame) challengeFrame(time, k);
@@ -149,7 +170,7 @@ function start() {
   if (reduced.matches) {
     p = 0;
     [hero, scene].forEach(el => el.removeAttribute('style'));
-    bar.classList.remove('on');
+    bar.classList.remove('on'); root.classList.remove('bar-on');
     draw(0);
   } else { first = true; requestAnimationFrame(frame); }
 }

@@ -1,5 +1,5 @@
 /* ---------- Rules: read off a ruler ---------- */
-.rules { position: relative; height: 600vh; margin-top: -200vh; }
+.rules { position: relative; --base: 600; --gap: 14; --over: 0; height: var(--tall); margin-top: -200vh; }
 .rules-stage { --cm: 130px; --card: 420px; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #1F87FC; }
 .rules h2 { position: absolute; z-index: 2; left: clamp(16px, 5vw, 80px); top: clamp(84px, 13vh, 130px); margin: 0; font: 400 min(13vw, 21vh, 180px)/.9 var(--display); -webkit-text-stroke: .13em #fff; paint-order: stroke fill; filter: drop-shadow(.04em .07em .03em #00000040); }
 .track { position: absolute; z-index: 2; left: 0; bottom: 27vh; margin: 0; padding: 0; list-style: none; display: flex; align-items: flex-end; gap: calc(var(--cm) * .6); will-change: transform; }

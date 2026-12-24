@@ -1,5 +1,5 @@
 /* ---------- Who should join: a line-up cut into three strips ---------- */
-.join { position: relative; height: 900vh; margin-top: -200vh; }
+.join { position: relative; --base: 900; height: var(--tall); margin-top: -200vh; }
 .join-stage { --w: 280px; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, #fff; }
 html:not(.still) .join-stage { clip-path: inset(50%); }
 .join .label { position: absolute; left: 50%; top: 24px; translate: -50%; margin: 0; font-weight: 600; white-space: nowrap; }

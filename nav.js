@@ -1,0 +1,60 @@
+/* ------------------------------------------------------------------
+   Section nav. Marks where you are, and covers each jump with a sheet
+   of paper in that section's colour. Summary goes straight to the
+   card at the end of the scene, for anyone in a hurry.
+------------------------------------------------------------------- */
+(() => {
+  const box = $('.tabs-in'), links = [...box.children], short = $('#short');
+  const wipe = document.createElement('div');
+  wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true');
+  document.body.append(wipe);
+  let at = null, busy = false;
+
+  function mark() {
+    const id = nav.here();
+    // the Summary button first: it takes room from the tabs
+    const card = id && document.getElementById(id + '-short');
+    short.hidden = !card || card.getBoundingClientRect().top < innerHeight * .7;
+    if (card) short.hash = '#' + card.id;
+    if (id !== at) {
+      at = id;
+      links.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      centre();
+    }
+  }
+  function centre() {
+    const a = links.find(a => a.hash === '#' + at);
+    box.scrollTo({ left: a ? a.offsetLeft - box.offsetLeft - (box.clientWidth - a.offsetWidth) / 2 : 0, behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+
+  async function go(id, color) {
+    if (busy) return;
+    if (reduced.matches) return nav.jump(id);
+    busy = true;
+    wipe.style.setProperty('--c', color);
+    const slide = (from, to, easing) => Promise.race([
+      wipe.animate({ transform: [`translateX(${from}%)`, `translateX(${to}%)`] }, { duration: 300, easing, fill: 'forwards' }).finished,
+      new Promise(r => setTimeout(r, 450))]);
+    await slide(102, 0, 'cubic-bezier(.5,0,.75,0)');
+    nav.jump(id);
+    // give the scene time to settle while it is out of sight
+    await new Promise(r => setTimeout(r, 260));
+    await slide(0, -102, 'cubic-bezier(.23,1,.32,1)');
+    wipe.getAnimations().forEach(a => a.cancel());
+    busy = false;
+  }
+
+  $('#tabs').addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    go(a.hash.slice(1), a === short ? '#FFD200' : a.style.getPropertyValue('--c'));
+  });
+  // a few times a second is plenty, and leaves the frames to the scenes
+  let due = 0;
+  addEventListener('scroll', () => { due ||= setTimeout(() => { due = 0; mark(); }, 120); }, { passive: true });
+  addEventListener('resize', mark);
+  // the tabs change width when the bar or the Summary button arrives
+  new ResizeObserver(centre).observe(box);
+  mark();
+})();

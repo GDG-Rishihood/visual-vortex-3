@@ -113,9 +113,9 @@
   });
 
   window.challengeFrame = (time, k) => {
-    const r = sec.getBoundingClientRect(), span = r.height - 2 * innerHeight;
+    const r = travel(sec), span = r.height - 2 * innerHeight;
     if (!near(sec)) { fresh = true; nextStage.style.clipPath = r.bottom <= 0 ? 'none' : 'inset(50%)'; return; }
-    went = fresh ? -r.top : lerp(went, -r.top, k); fresh = false; now = time;
+    went = fresh ? r.at : lerp(went, r.at, k); fresh = false; now = time;
     q = clamp(went / span); hold = clamp((went - span) / innerHeight);
     render();
   };

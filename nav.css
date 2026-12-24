@@ -1,0 +1,63 @@
+/* ---------- Section nav: always at the top ---------- */
+.bar .btn b { display: none; }
+.bar .btn:not([href]) span::first-letter { text-transform: uppercase; }
+.tabs { --side: clamp(16px, 3vw, 36px); position: fixed; z-index: 10; top: 14px; left: var(--side); max-width: calc(100vw - var(--side) * 2 - 92px); height: 46px; display: flex; background: #fff; border: 3px solid var(--ink); border-radius: 4px; transition: transform .35s var(--ui); }
+.tabs-in { display: flex; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.tabs-in::-webkit-scrollbar { display: none; }
+.tabs a { flex: none; display: flex; align-items: center; padding: 0 11px; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; }
+.tabs a:focus-visible { outline-offset: -5px; outline-width: 3px; }
+.tabs [aria-current] { background: var(--c); box-shadow: inset 0 -5px var(--ink); }
+.tabs .short { background: var(--yellow); border-left: 3px solid var(--ink); }
+.tabs .short::after { content: ''; width: 9px; height: 9px; margin: -4px 2px 0 10px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg; }
+.tabs .short[hidden] { display: none; }
+@media (hover: hover) { .tabs-in a:not([aria-current]):hover { background: #FFE69C; } }
+/* wide: the bar's name sits to the left of the strip and its sign to the right */
+@media (min-width: 761px) {
+  .bar-on .tabs { transform: translateX(112px); max-width: calc(100vw - var(--side) * 2 - 92px - 112px - 168px); }
+}
+/* phones: a second row under the bar; at the very top and in the footer it moves up beside Menu */
+@media (max-width: 760px) {
+  .tabs { height: 42px; max-width: calc(100vw - 32px); transform: translateY(54px); }
+  html:not(.bar-on) .tabs { transform: none; height: 46px; max-width: calc(100vw - 32px - 82px); }
+}
+/* the sheet that covers a jump */
+.wipe { position: fixed; z-index: 9; inset: 0; background: var(--c); border: solid var(--ink); border-width: 0 4px; transform: translateX(102%); pointer-events: none; }
+
+/* Room for it at the top of each scene */
+html:not(.still) .join .label { top: 78px; }
+.time-title { top: 92px; }
+@media (max-width: 760px) {
+  .says { top: 118px; } .say { margin-top: 62px; }
+  .ch-copy { top: 118px; }
+  html:not(.still) .join .label { top: 116px; }
+  .time-title { top: 124px; }
+  .binder { height: 116px; background-position: 50% 0; }
+  .rules h2 { top: max(130px, 16vh); }
+  html:not(.still) .rows { top: calc(48% - var(--w) * 1.04 + 48px); }
+  .faq, .foot { padding-top: 132px; }
+}
+
+/* ---------- In short: a card after every scene ---------- */
+section { --gap: 110; --over: 1; --h: 0px; --tall: calc((var(--base) + var(--gap)) * 1vh + var(--h)); }
+.sum { position: absolute; z-index: 1; left: 50%; top: calc(100% - var(--h) - (var(--gap) + var(--over) * 100) * 1vh); width: min(860px, calc(100vw - 32px)); translate: -50%; padding: clamp(26px, 4vh, 40px) clamp(16px, 3vw, 40px) clamp(20px, 3vw, 40px); display: grid; justify-items: center; background: #fff; border: 4px solid var(--ink); box-shadow: 10px 16px 4px #00000040; pointer-events: auto; }
+.sum h3 { margin: 18px 0 clamp(16px, 2.6vh, 26px); font: 400 clamp(38px, 5.4vw, 68px)/.95 var(--display); text-align: center; text-wrap: balance; }
+.sum dl, .sum ol { justify-self: stretch; margin: 0; padding: 0; list-style: none; border: 3px solid var(--ink); }
+.sum :is(dl > div, li) { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; }
+.sum :is(dl > div, li) + * { border-top: 3px solid var(--ink); }
+.sum :is(dt, b) { padding: 13px 16px; background: var(--c); border-right: 3px solid var(--ink); font-weight: 700; }
+.sum :is(dd, span) { margin: 0; }
+.sum :is(dd, li > span) { padding: 13px 16px; }
+.sum { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.4; }
+.sum ol { counter-reset: n; } .sum li b::before { counter-increment: n; content: counter(n) '. '; }
+@media (max-width: 760px) {
+  .sum { border-width: 3px; box-shadow: 6px 10px 3px #00000040; }
+  .sum :is(dl > div, li) { grid-template-columns: 112px 1fr; }
+  .sum li { grid-template-columns: 132px 1fr; }
+  .sum :is(dt, b, dd, li > span) { padding: 11px 10px; }
+}
+.still .sum { position: relative; left: auto; translate: none; top: auto; margin: 56px auto 72px; }
+@media (max-width: 760px) and (max-height: 700px) {
+  html:not(.still) .join .label { top: 108px; }
+  html:not(.still) .rows { top: calc(46% - var(--w) * 1.04 + 40px); }
+  .rules h2 { top: 118px; }
+}

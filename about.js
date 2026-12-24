@@ -220,7 +220,7 @@
   window.aboutFrame = (time, k) => {
     if (!near(about)) { fresh = true; return; }
     // the last screen of the section holds still while the next scene opens over it
-    const r = about.getBoundingClientRect(), to = clamp(-r.top / (r.height - 2 * innerHeight));
+    const r = travel(about), to = clamp(r.at / (r.height - 2 * innerHeight));
     q = fresh ? to : lerp(q, to, k); fresh = false; now = time;
     const want = mx * W / 2 + W / 2;
     sx = lerp(sx, want, k * .6);

@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="timeline.css">
 <link rel="stylesheet" href="rules.css">
 <link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="nav.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
 </head>
 <body>
@@ -36,6 +37,19 @@
   <a class="bar-mark" href="#top" aria-label="Visual Vortex 3.0, back to top">VV 3.0</a>
   <a class="btn btn-sm" data-register="Register"><span><b>Registrations </b>opening soon</span></a>
 </header>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <div class="tabs-in">
+    <a href="#about" style="--c:#B8EEF9">About</a>
+    <a href="#challenge" style="--c:#FF73B0">Challenge</a>
+    <a href="#join" style="--c:#FFD200">Who can join</a>
+    <a href="#last" style="--c:#00CDFF">Last edition</a>
+    <a href="#timeline" style="--c:#FF8C00">Timeline</a>
+    <a href="#rules" style="--c:#00E05A">Rules</a>
+    <a href="#faq" style="--c:#FFE69C">FAQs</a>
+    <a href="#contact" style="--c:#FFD200">Contact</a>
+  </div>
+  <a class="short" id="short" href="#about-short" hidden>Summary</a>
+</nav>
 <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="dialog" hidden>Menu</button>
 
 <!-- MENU: strips of paper that slide in over the page, and off again wherever you land -->
@@ -136,6 +150,17 @@
         <div class="host host-2"><h3>Newton School of Technology</h3><p>A revolutionary new educational institution that is changing the way people learn technology.</p></div>
       </div>
     </div>
+    <aside class="sum" id="about-short" aria-label="What it is, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>What it is</h3>
+      <dl>
+        <div style="--c:#FFD200"><dt>What</dt><dd>A design-first hackathon. You take a real product, find what is wrong with its UX and build a better version.</dd></div>
+        <div style="--c:#FF73B0"><dt>When</dt><dd>23-24 January 2027, Saturday and Sunday</dd></div>
+        <div style="--c:#00CDFF"><dt>Where</dt><dd>Rishihood University, Sonipat</dd></div>
+        <div style="--c:#00E05A"><dt>Cost</dt><dd>Free, including overnight stay and two meals</dd></div>
+        <div style="--c:#FF8C00"><dt>Hosts</dt><dd>GDG on Campus Rishihood University, with Newton School of Technology</dd></div>
+      </dl>
+    </aside>
   </section>
 
   <!-- THE CHALLENGE: a door with a PUSH sign and a pull handle goes through the six steps -->
@@ -185,6 +210,18 @@
         <li><p class="label"><span>Step 6 of 6</span></p><h3>Pitch</h3><p>Present your insights, decisions and prototype to the jury.</p></li>
       </ol>
     </div>
+    <aside class="sum" id="challenge-short" aria-label="The six steps, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>The six steps</h3>
+      <ol>
+        <li style="--c:#FFD200"><b>Problem reveal</b><span>You get a real product scenario.</span></li>
+        <li style="--c:#FF73B0"><b>Research</b><span>Study user flows, talk to users, find the friction.</span></li>
+        <li style="--c:#00CDFF"><b>Ideation</b><span>Sketch ideas and plan the redesign.</span></li>
+        <li style="--c:#00E05A"><b>Design</b><span>Make high-fidelity UI screens.</span></li>
+        <li style="--c:#FF8C00"><b>Prototype</b><span>Build a prototype or MVP with any tool.</span></li>
+        <li style="--c:#FFE69C"><b>Pitch</b><span>Present it to the jury.</span></li>
+      </ol>
+    </aside>
   </section>
 
   <!-- WHO SHOULD JOIN: through the door, a line-up cut into three strips -->
@@ -206,6 +243,16 @@
         <li><h3>Anyone curious about UX</h3><p>No title needed. Just show up.</p></li>
       </ul>
     </div>
+    <aside class="sum" id="join-short" aria-label="Who can join, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>Who can join</h3>
+      <dl>
+        <div style="--c:#FFD200"><dt>Made for</dt><dd>Designers, product thinkers, problem solvers and anyone curious about UX</dd></div>
+        <div style="--c:#FF73B0"><dt>College</dt><dd>Any college, any year</dd></div>
+        <div style="--c:#00CDFF"><dt>Coding</dt><dd>Not needed</dd></div>
+        <div style="--c:#00E05A"><dt>Team</dt><dd>Solo, or a team of up to four</dd></div>
+      </dl>
+    </aside>
   </section>
 
   <!-- LAST EDITION: fall through the photos to the centre of the spiral -->
@@ -240,6 +287,16 @@
         <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
       </div>
     </div>
+    <aside class="sum" id="last-short" aria-label="Visual Vortex 2.0, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>Visual Vortex 2.0</h3>
+      <dl>
+        <div style="--c:#FFD200"><dt>When</dt><dd>17-18 January 2026</dd></div>
+        <div style="--c:#FF73B0"><dt>Footfall</dt><dd>600+</dd></div>
+        <div style="--c:#00CDFF"><dt>Prize pool</dt><dd>₹75,000+</dd></div>
+        <div style="--c:#00E05A"><dt>Length</dt><dd>Two days of building</dd></div>
+      </dl>
+    </aside>
   </section>
 
   <!-- TIMELINE: a tear-off calendar the size of the screen -->
@@ -257,6 +314,16 @@
       </ol>
       <div class="binder" id="binder" aria-hidden="true"></div>
     </div>
+    <aside class="sum" id="timeline-short" aria-label="The dates, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>The dates</h3>
+      <dl>
+        <div style="--c:#00CDFF"><dt>January</dt><dd>Registrations open</dd></div>
+        <div style="--c:#FF73B0"><dt>20 January</dt><dd>Registrations close</dd></div>
+        <div style="--c:#00E05A"><dt>23 January</dt><dd>The event begins</dd></div>
+        <div style="--c:#FF8C00"><dt>24 January</dt><dd>Final presentations in the evening, then winners at the closing ceremony</dd></div>
+      </dl>
+    </aside>
   </section>
 
   <!-- RULES: read off a ruler -->
@@ -274,6 +341,19 @@
       <div class="ruler" id="ruler" aria-hidden="true"></div>
       <p class="reading" aria-hidden="true"><span id="reading">0.0 cm</span></p>
     </div>
+    <aside class="sum" id="rules-short" aria-label="The rules, in short">
+      <p class="label"><span>In short</span></p>
+      <h3>The rules</h3>
+      <dl>
+        <div style="--c:#FFD200"><dt>Team</dt><dd>Solo, or up to four people</dd></div>
+        <div style="--c:#FF73B0"><dt>Who</dt><dd>Any college, any year</dd></div>
+        <div style="--c:#00CDFF"><dt>Work</dt><dd>Original, and made during the event</dd></div>
+        <div style="--c:#00E05A"><dt>AI</dt><dd>Allowed for brainstorming, research and prototyping</dd></div>
+        <div style="--c:#FF8C00"><dt>Tools</dt><dd>Any design, no-code or code tool</dd></div>
+        <div style="--c:#FFE69C"><dt>Judging</dt><dd>UX understanding, research, usability, innovation and prototype quality</dd></div>
+        <div style="--c:#FFD200"><dt>Bring</dt><dd>One laptop per team. Staying overnight? Your college ID and a government ID too.</dd></div>
+      </dl>
+    </aside>
   </section>
 
   <!-- FAQ: folded notes -->
@@ -325,6 +405,7 @@
 <script src="timeline.js"></script>
 <script src="rules.js"></script>
 <script src="menu.js"></script>
+<script src="nav.js"></script>
 <!-- Vercel Web Analytics: this path only exists on Vercel, so it does nothing when run locally -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>

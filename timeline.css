@@ -1,5 +1,5 @@
 /* ---------- Timeline: a tear-off calendar the size of the screen ---------- */
-.time { position: relative; z-index: 1; height: 1000vh; margin-top: -200vh; pointer-events: none; }
+.time { position: relative; z-index: 1; --base: 1000; height: var(--tall); margin-top: -200vh; pointer-events: none; }
 .time-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .time-title { position: absolute; z-index: 11; left: 50%; top: 15px; translate: -50%; margin: 0; padding: 9px 18px 3px; background: #fff; border: 3px solid var(--ink); font: 400 26px/1.1 var(--display); }
 .sheets { list-style: none; margin: 0; padding: 0; }

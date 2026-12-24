@@ -7,8 +7,8 @@
   // scenes open a little after their section starts: how many screens in is the first full view
   const LAND = { about: 1.45, challenge: 1.2, join: 1.2, last: .86, timeline: 1.4, rules: 1.4 };
   const wait = ms => new Promise(r => setTimeout(r, reduced.matches ? 0 : ms));
-  const top = id => id === 'top' ? 0 : $('#' + id).getBoundingClientRect().top + scrollY + (reduced.matches ? 0 : (LAND[id] || 0) * innerHeight);
-  const known = id => id === 'top' || links.some(a => a.hash === '#' + id);
+  const top = id => id === 'top' ? 0 : id.endsWith('-short') ? $('#' + id).getBoundingClientRect().top + scrollY - (innerWidth > 760 ? 84 : 118) : $('#' + id).getBoundingClientRect().top + scrollY + (reduced.matches ? 0 : (LAND[id] || 0) * innerHeight);
+  const known = id => id === 'top' || cards.some(c => c.el.id === id) || links.some(a => a.hash === '#' + id);
 
   const photos = () => $$('.print img').forEach(img => { img.loading = 'eager'; });
 
@@ -20,14 +20,16 @@
     el.tabIndex = -1; el.focus({ preventScroll: true });
   }
 
+  // the section you are in: the last one whose first full view has been reached
+  const here = () => (scrollY + innerHeight >= root.scrollHeight - 4 ? links.at(-1) : links.filter(a => top(a.hash.slice(1)) - innerHeight * .6 <= scrollY).pop())?.hash.slice(1);
+  window.nav = { jump, here };
+
   links.forEach((a, i) => a.style.setProperty('--i', i));
   btn.hidden = false;
 
   btn.addEventListener('click', () => {
-    const at = links.filter(a => top(a.hash.slice(1)) - innerHeight * .6 <= scrollY).pop();
-    const end = scrollY + innerHeight >= root.scrollHeight - 4;
-    links.forEach(a => a.removeAttribute('aria-current'));
-    (end ? links.at(-1) : at)?.setAttribute('aria-current', 'true');
+    const at = here();
+    links.forEach(a => a.hash === '#' + at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     photos();
     menu.showModal();
     root.style.overflow = 'hidden';
