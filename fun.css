@@ -92,3 +92,8 @@ html:not(.still) .sticky.swirl svg { animation: spin 9s linear infinite; }
 @media (min-width: 761px) { html:not(.still) :is(.faq, .pass) { padding-top: 160px; } }
 /* the pass stays in view while it is being dressed */
 @media (min-width: 761px) { html:not(.still) .pass canvas { position: sticky; top: 104px; align-self: start; } }
+/* these scenes start on top of the card before them: let clicks through until there is something of theirs to press */
+.challenge, .last { pointer-events: none; }
+.last .core { pointer-events: auto; }
+/* clear of the thought cloud */
+@media (min-width: 761px) { .sticky.boat { left: 72%; } }
