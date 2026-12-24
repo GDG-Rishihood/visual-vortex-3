@@ -26,13 +26,16 @@
 [tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Footer ---------- */
-.foot { position: relative; overflow: hidden; display: grid; justify-items: center; padding: clamp(96px, 13vh, 120px) 18px 0; text-align: center; background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, var(--page); border-top: 4px solid var(--ink); }
+.foot { position: relative; overflow: hidden; display: grid; grid-template-columns: 100%; justify-items: center; padding: clamp(96px, 13vh, 120px) 18px 0; text-align: center; background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, var(--page); border-top: 4px solid var(--ink); }
 .foot h2 { font: 400 min(12vw, 140px)/.95 var(--display); -webkit-text-stroke: .14em #fff; paint-order: stroke fill; filter: drop-shadow(.04em .07em .03em #00000040); }
 .ways { list-style: none; margin: clamp(28px, 5vh, 48px) 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .ways li { display: grid; justify-items: start; background: #fff; border: 3px solid var(--ink); box-shadow: 5px 8px 3px #00000033; }
 .ways li:nth-child(1) { rotate: -1.5deg; --c: var(--pink); } .ways li:nth-child(2) { rotate: 1deg; --c: var(--green); } .ways li:nth-child(3) { rotate: -.6deg; --c: var(--yellow); }
 .ways b { justify-self: stretch; text-align: left; padding: 6px 16px; background: var(--c); border-bottom: 3px solid var(--ink); }
-.ways a, .ways span { padding: 13px 16px; font-size: clamp(16px, 1.5vw, 20px); }
+.ways a { display: grid; justify-self: stretch; text-decoration: none; }
+.ways span { padding: 13px 16px; font-size: clamp(16px, 1.5vw, 20px); }
+.ways a span { text-decoration: underline; }
+.ways svg { display: block; width: 30px; height: 30px; margin: -2px 0; fill: #fff; stroke: #000; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .foot .hosts { margin-top: clamp(32px, 6vh, 60px); }
 .well { position: relative; width: 100vw; height: clamp(300px, 54vh, 520px); margin-top: 28px; }
 .well svg { position: absolute; left: 50%; bottom: 0; width: 200vmax; height: 200vmax; margin: 0 0 -100vmax -100vmax; overflow: visible; pointer-events: none; }

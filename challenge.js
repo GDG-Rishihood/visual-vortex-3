@@ -9,7 +9,7 @@
   // [wall, floor] for each step; each new sheet slides in from the next side
   const SHEETS = [['#FF73B0', '#FED7D7'], ['#FF73B0', '#FED7D7'], ['#FFE69C', '#FFA700'], ['#C0F7BE', '#00E05A'], ['#1F87FC', '#00CDFF'], ['#FFA700', '#FFE69C'], ['#FFD200', '#FF8C00']];
   const INTRO = .17, STEP = (1 - INTRO) / 6;
-  const nextStage = $('#join-stage');
+  const nextStage = $('#challenge-short .brief-in');
   let W = 0, H = 0, S = 1, q = 0, went = 0, hold = 0, fresh = true, now = 0, d = 240, step = -1, x = 0, y = 0;
 
   function measure() {
@@ -93,7 +93,7 @@
     if (step === 6) confetti();
   }
 
-  /* After the pitch the camera goes through the doorway, and the next scene is what you see inside it */
+  /* After the pitch the camera goes through the doorway, and the six steps in short are what you see inside it */
   function walkThrough() {
     door.classList.toggle('wide', hold > .01);
     g.canvas.style.transform = '';
@@ -104,7 +104,7 @@
     g.canvas.style.transform = `translate(${mx0 - px * z}px, ${my0 - py * z}px) scale(${z})`;
     set.style.transform = `translate(${mx0 - x}px, ${my0 + d * .95 * z - y}px) scale(${z})`;
     const half = (d / 2 - 8) * z, left = mx0 - half + half * 2 * .42 * (1 - seg(hold, 0, .3));
-    nextStage.style.clipPath = `inset(${Math.max(0, my0 - (d * .95 - 8) * z)}px ${Math.max(0, W - mx0 - half)}px ${Math.max(0, H - my0 - d * .95 * z)}px ${Math.max(0, left)}px)`;
+    nextStage.style.clipPath = `inset(${Math.max(0, my0 - (d * .95 - 8) * z)}px ${Math.max(0, W - mx0 - half)}px ${Math.max(0, H - my0 - d * .95 * z) + nextStage.offsetHeight - H}px ${Math.max(0, left)}px)`;
   }
 
   door.addEventListener('click', () => {

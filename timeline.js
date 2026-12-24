@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
    Timeline. Seven sheets on a pad; scrolling tears them off one by
-   one. The last tear uncovers the rules, already lying underneath.
+   one. The last tear uncovers the dates in short, already lying underneath.
 ------------------------------------------------------------------- */
 (() => {
   const stage = $('#time-stage'), sheets = $$('.sheet'), binder = $('#binder'), title = $('#time-title');

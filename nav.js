@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Section nav. Marks where you are, and covers each jump with a sheet
    of paper in that section's colour. Summary goes straight to the
-   card at the end of the scene, for anyone in a hurry.
+   page after the scene, for anyone in a hurry.
 ------------------------------------------------------------------- */
 (() => {
   const box = $('.tabs-in'), links = [...box.children], short = $('#short');

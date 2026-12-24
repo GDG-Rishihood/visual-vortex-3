@@ -112,25 +112,21 @@ const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.t
 const target = () => progress(vortex);
 const near = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
-/* The "in short" cards. When a scene has played, it holds still while its card scrolls up over it,
-   then carries on into the next one. travel() is the scroll position with that pause taken out. */
-const cards = $$('.sum').map(el => ({ el, sec: el.parentElement }));
-function pause() {
-  for (const { el, sec } of cards) {
-    const h = el.offsetHeight, css = getComputedStyle(sec), n = v => parseFloat(css.getPropertyValue(v));
-    sec.style.setProperty('--h', h + 'px');
-    sec.over = 1 + n('--over');
-    sec.pause = reduced.matches ? 0 : h + n('--gap') * (sec.offsetHeight - h) / (n('--base') + n('--gap'));
-  }
-}
+/* The "in short" pages sit between the scenes (see nav.css). They need their height in CSS to know where to wait. */
+const briefs = $$('.brief');
+const fit = () => briefs.forEach(el => el.style.setProperty('--h', el.firstElementChild.offsetHeight + 'px'));
+fit();
+briefs.forEach(el => new ResizeObserver(fit).observe(el.firstElementChild));
+
+/* How far a scene has played. Counts the screens that --lead and --tail take off its height. */
+const cuts = new Map($$('main > section').map(el => {
+  const css = getComputedStyle(el), n = v => parseFloat(css.getPropertyValue(v)) || 0;
+  return [el, { base: n('--base') / 100, lead: n('--lead'), tail: n('--tail') }];
+}));
 function travel(el) {
-  const r = el.getBoundingClientRect(), wait = el.pause || 0, height = r.height - wait;
-  const end = height - (el.over || 1) * innerHeight, at = -r.top;
-  return { at: at <= end ? at : Math.max(end, at - wait), height, bottom: r.bottom };
+  const r = el.getBoundingClientRect(), { base, lead, tail } = cuts.get(el), screen = r.height / (base - lead - tail);
+  return { at: lead * screen - r.top, height: screen * base, bottom: r.bottom };
 }
-pause();
-new ResizeObserver(pause).observe(document.body);
-cards.forEach(c => new ResizeObserver(pause).observe(c.el));
 
 /* Scenes that stay pinned while you scroll. draw(u) gets the distance scrolled into the section, in screens. */
 const scenes = [];

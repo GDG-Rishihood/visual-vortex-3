@@ -5,10 +5,10 @@
 (() => {
   const btn = $('#menu-btn'), menu = $('#menu'), links = $$('#menu nav a');
   // scenes open a little after their section starts: how many screens in is the first full view
-  const LAND = { about: 1.45, challenge: 1.2, join: 1.2, last: .86, timeline: 1.4, rules: 1.4 };
+  const LAND = { about: 1.45, challenge: 1.2, join: .2, last: .86, timeline: 1.4, rules: .4 };
   const wait = ms => new Promise(r => setTimeout(r, reduced.matches ? 0 : ms));
-  const top = id => id === 'top' ? 0 : id.endsWith('-short') ? $('#' + id).getBoundingClientRect().top + scrollY - (innerWidth > 760 ? 84 : 118) : $('#' + id).getBoundingClientRect().top + scrollY + (reduced.matches ? 0 : (LAND[id] || 0) * innerHeight);
-  const known = id => id === 'top' || cards.some(c => c.el.id === id) || links.some(a => a.hash === '#' + id);
+  const top = id => id === 'top' ? 0 : id.endsWith('-short') ? $('#' + id).getBoundingClientRect().top + scrollY + (!reduced.matches && $('#' + id).matches('.uncovered') ? innerHeight : 0) : $('#' + id).getBoundingClientRect().top + scrollY + (reduced.matches ? 0 : (LAND[id] || 0) * innerHeight);
+  const known = id => id === 'top' || briefs.some(el => el.id === id) || links.some(a => a.hash === '#' + id);
 
   const photos = () => $$('.print img').forEach(img => { img.loading = 'eager'; });
 

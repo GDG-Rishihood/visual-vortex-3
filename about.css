@@ -1,5 +1,5 @@
 /* ---------- About: the paper sea ---------- */
-.about { position: relative; --base: 920; height: var(--tall); margin-top: -100vh; margin-top: -100svh; }
+.about { position: relative; --base: 920; --tail: 1; height: var(--tall); margin-top: -100vh; margin-top: -100svh; }
 .sea-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .sea { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .says { position: absolute; inset: 84px 16px auto; display: grid; justify-items: center; align-items: start; text-align: center; pointer-events: none; }
