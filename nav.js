@@ -112,18 +112,19 @@
       rules: ['I measured it. Twice.', 'AI is allowed, by the way'],
       faq: ['Good question!', 'Someone left food in a note...'],
       pass: ['Make one, then show it off', 'Raid the wardrobe!'],
+      wall: ['Draw me something!', 'Stick figures are fine. I am one'],
       contact: ['Got a question? Ask us']
     };
   }
   // one on the phone button, one by the logo on wide screens
   const clouds = $$('.cloud'), show = on => clouds.forEach(c => c.classList.toggle('on', on));
   let next = 0, step = 0, timer, settle;
-  function think() {
+  function think(say) {
     clearTimeout(timer);
     show(false);
     timer = setTimeout(() => {
       const all = lines(), here = (all[at] || []).filter(Boolean), rest = all.anywhere.filter(Boolean);
-      const line = step < here.length ? here[step++] : rest[next++ % rest.length];
+      const line = typeof say === 'string' ? say : step < here.length ? here[step++] : rest[next++ % rest.length];
       clouds.forEach(c => { c.lastElementChild.textContent = line; });
       show(true);
       timer = setTimeout(() => { show(false); timer = setTimeout(think, 1800); }, 3800);
@@ -137,6 +138,8 @@
     settle = setTimeout(think, 400);
   }
   nav.lines = lines;
+  // for things that make the character speak up at once
+  nav.say = line => { clearTimeout(settle); think(line); };
   timer = setTimeout(think, 1500);
 
   new IntersectionObserver(([e]) => down.classList.toggle('end', e.isIntersecting), { rootMargin: '0px 0px -35% 0px' }).observe(foot);

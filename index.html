@@ -66,6 +66,7 @@
     <a href="#rules" style="--c:#00E05A"><span>Rules</span><small>Solo or up to 4</small></a>
     <a href="#faq" style="--c:#FFE69C"><span>FAQs</span><small>Entry is free</small></a>
     <a href="#pass" style="--c:#FF73B0"><span>Your pass</span><small>Show you're coming</small></a>
+    <a href="#wall" style="--c:#00CDFF" hidden><span>Doodle wall</span><small>Leave a drawing</small></a>
     <a href="#contact" style="--c:#FFD200"><span>Contact</span><small>Talk to us</small></a>
   </nav>
 </dialog>
@@ -416,6 +417,26 @@
       <canvas id="pass-card" width="1080" height="1920" role="img" aria-label="Preview of your pass"></canvas>
     </div>
   </section>
+
+  <!-- DOODLE WALL: shown by doodle.js once the server answers -->
+  <section class="wall" id="wall" aria-labelledby="wall-title" hidden>
+    <h2 id="wall-title">Doodle wall</h2>
+    <p class="wall-lead">Draw something. It goes up for everyone to see.</p>
+    <div class="wall-in">
+      <div class="pad">
+        <div class="pad-sheet"><canvas id="pad" width="612" height="612" role="img" aria-label="Drawing pad"></canvas><p id="pad-hint">Draw here</p></div>
+        <fieldset class="inks" id="pad-inks" aria-label="Pen colour"></fieldset>
+        <div class="pass-out">
+          <button class="pass-btn" id="pad-undo" type="button" disabled>Undo</button>
+          <button class="pass-btn" id="pad-clear" type="button" disabled>Clear</button>
+          <button class="pass-btn go" id="pad-send" type="button" disabled>Stick it up</button>
+        </div>
+        <p id="pad-note" role="status"></p>
+        <p>A small classifier checks every doodle, and rude ones stay off. Please don't write names or numbers.</p>
+      </div>
+      <div><p id="wall-empty" hidden>Nothing here yet. Go first!</p><ul class="doodles" id="doodles"></ul></div>
+    </div>
+  </section>
 </main>
 
 <!-- FOOTER: the vortex again, half under the edge of the page -->
@@ -449,6 +470,7 @@
 <script src="nav.js"></script>
 <script src="fun.js"></script>
 <script src="pass.js"></script>
+<script src="doodle.js"></script>
 <!-- Vercel Web Analytics: this path only exists on Vercel, so it does nothing when run locally -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>

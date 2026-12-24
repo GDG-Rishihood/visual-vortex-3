@@ -13,9 +13,10 @@
     rules: '<rect x="35" y="10" width="8" height="34" fill="#FFD200" stroke-width="2.5"/><path d="M36 17h3M36 23h4M36 29h3M36 35h4" stroke-width="2"/>',
     faq: '<path d="M37 7q0-5 4-5t4 4-4 5v3" stroke-width="6" stroke="#fff"/><path d="M37 7q0-5 4-5t4 4-4 5v3M41 19v.1" stroke-width="3"/>',
     pass: '<path d="M15 27l7 8 7-8" stroke="#FE2B27" stroke-width="2.5"/><rect x="16" y="34" width="12" height="9" fill="#fff" stroke-width="2.5"/>',
+    wall: '<path d="M10 11Q8 3 24 2q14 1 13 8-13 4-27 1Z" fill="#FE2B27"/><path d="M23 2V-1M36 43L45 28" stroke-width="3"/>',
     contact: '<rect x="12" y="30" width="20" height="12" fill="#fff" stroke-width="2.5"/><path d="M12 31l10 6 10-6" stroke-width="2"/>'
   };
-  const HATS = ['about', 'challenge', 'join'];
+  const HATS = ['about', 'challenge', 'join', 'wall'];
   $$('.hopper, .sitter').forEach(el => {
     el.querySelector('path[d^="M9 15C9"]').classList.add('cap');
     el.insertAdjacentHTML('beforeend', Object.entries(GEAR).map(([id, art]) =>
@@ -80,6 +81,56 @@
   });
   shelf();
   window.stickersDone = done;
+
+  /* Poke the character on the logo. The fifth poke is one too many. */
+  const sitter = $('.sitter'), POKES = ['Hey! That tickles', 'Excuse me, I am thinking', 'Do you poke everyone you meet?', 'Careful, it is high up here'];
+  let pokes = 0, falling = false;
+  sitter.addEventListener('click', async e => {
+    // it sits on the link to the top of the page
+    e.preventDefault(); e.stopPropagation();
+    if (falling) return;
+    if (pokes < POKES.length) {
+      nav.say(POKES[pokes++]);
+      if (!reduced.matches) sitter.animate([{ transform: 'none' }, { transform: 'rotate(-14deg) scale(1.08, .92)' }, { transform: 'rotate(11deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+      return;
+    }
+    pokes = 0;
+    if (reduced.matches) return nav.say('Okay, okay. You win');
+    falling = true;
+    nav.say('Whoaaaaa!');
+    const drop = innerHeight + 80;
+    await sitter.animate([
+      { transform: 'none', easing: 'ease-out' },
+      { transform: 'translate(6px, -12px) rotate(25deg)', offset: .2, easing: 'cubic-bezier(.5, 0, .9, .6)' },
+      { transform: `translate(26px, ${drop}px) rotate(400deg)` }], { duration: 1000, fill: 'forwards' }).finished;
+    await new Promise(r => setTimeout(r, 1100));
+    nav.say('I am fine! Climbing back up');
+    // hand over hand, with a rest between pulls
+    const climb = [0, .3, .3, .55, .55, .8, .8, 1].map((v, i) => ({ transform: `translateY(${Math.round(150 * (1 - v))}px) rotate(${i === 7 ? 0 : i % 4 < 2 ? -7 : 7}deg)`, opacity: i ? 1 : 0, easing: 'ease-in-out' }));
+    await sitter.animate(climb, { duration: 1700 }).finished;
+    sitter.getAnimations().forEach(a => a.effect.getKeyframes().length === 3 && a.cancel());
+    falling = false;
+  });
+
+  /* Bonk counter: every push on the door that says PUSH */
+  const door = $('#door'), BONKS = { 1: 'Bonk! It said push...', 5: 'It still says push', 10: 'That handle is lying to you', 25: 'You and this door need to talk', 50: 'Fifty! The door respects you' };
+  const tally = document.createElement('b');
+  tally.className = 'bonks'; tally.setAttribute('aria-hidden', 'true');
+  door.append(tally);
+  let bonks = 0;
+  try { bonks = Math.max(0, parseInt(localStorage.getItem('vv3-bonks'), 10) || 0); } catch {}
+  const score = () => { tally.textContent = bonks === 1 ? '1 bonk' : `${bonks} bonks`; tally.classList.toggle('on', bonks > 0); };
+  score();
+  // challenge.js has already decided whether this push hit a locked door
+  door.addEventListener('click', () => {
+    if (!door.classList.contains('bonk')) return;
+    bonks++;
+    try { localStorage.setItem('vv3-bonks', bonks); } catch {}
+    score();
+    if (!reduced.matches) tally.animate([{ scale: 1 }, { scale: 1.35, rotate: '-7deg' }, { scale: 1 }], { duration: 260, easing: 'ease-out' });
+    if (BONKS[bonks]) nav.say(BONKS[bonks]);
+    if (bonks === 10 || bonks === 25 || bonks === 50) { const r = door.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height * .3, bonks * 2); }
+  });
 
   /* Paper confetti: one canvas that only exists while something is falling */
   let bits = [], cv, cx, before;

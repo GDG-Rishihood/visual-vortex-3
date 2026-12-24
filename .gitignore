@@ -1,2 +1,4 @@
 .DS_Store
 .claude/
+.doodles.json
+__pycache__/

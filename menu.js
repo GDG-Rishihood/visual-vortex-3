@@ -8,7 +8,7 @@
   const LAND = { about: 1.45, challenge: 1.2, join: .2, last: .86, timeline: 1.4, rules: .4 };
   const wait = ms => new Promise(r => setTimeout(r, reduced.matches ? 0 : ms));
   const top = id => id === 'top' ? 0 : id.endsWith('-short') ? $('#' + id).getBoundingClientRect().top + scrollY + (!reduced.matches && $('#' + id).matches('.uncovered') ? innerHeight : 0) : $('#' + id).getBoundingClientRect().top + scrollY + (reduced.matches ? 0 : (LAND[id] || 0) * innerHeight);
-  const known = id => id === 'top' || briefs.some(el => el.id === id) || links.some(a => a.hash === '#' + id);
+  const known = id => id === 'top' || briefs.some(el => el.id === id) || links.some(a => !a.hidden && a.hash === '#' + id);
 
   const photos = () => $$('.print img').forEach(img => { img.loading = 'eager'; });
 
@@ -21,7 +21,7 @@
   }
 
   // the section you are in: the last one whose first full view has been reached
-  const here = () => (scrollY + innerHeight >= root.scrollHeight - 4 ? links.at(-1) : links.filter(a => top(a.hash.slice(1)) - innerHeight * .6 <= scrollY).pop())?.hash.slice(1);
+  const here = () => (scrollY + innerHeight >= root.scrollHeight - 4 ? links.at(-1) : links.filter(a => !a.hidden && top(a.hash.slice(1)) - innerHeight * .6 <= scrollY).pop())?.hash.slice(1);
   window.nav = { jump, here };
 
   links.forEach((a, i) => a.style.setProperty('--i', i));
