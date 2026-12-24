@@ -34,6 +34,3 @@ html:not(.still) .track li.on { transform: none; opacity: 1; }
 .notes p { padding: 18px 20px 20px; font-size: clamp(16px, 1.35vw, 19px); }
 html:not(.still) .notes [open] p { transform-origin: 50% 0; animation: unfold .4s var(--ui); }
 @keyframes unfold { from { transform: perspective(700px) rotateX(-85deg); opacity: .4; } }
-.ask { margin: clamp(56px, 10vh, 110px) auto 0; display: grid; justify-items: center; gap: 18px; text-align: center; }
-.ask h3 { margin: 0; font: 400 min(9vw, 64px)/1 var(--display); }
-.ask p { font-size: clamp(17px, 1.5vw, 21px); }

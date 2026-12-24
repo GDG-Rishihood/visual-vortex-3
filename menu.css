@@ -1,0 +1,42 @@
+/* ---------- Menu ---------- */
+.menu-btn, .menu-top button { position: fixed; z-index: 11; top: 14px; right: clamp(16px, 3vw, 36px); height: 46px; padding: 0 16px; font: 700 16px/1 var(--mono); color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.menu-btn:active, .menu-top button:active { translate: 0 2px; }
+.bar { padding-right: calc(clamp(16px, 3vw, 36px) + 88px); }
+.menu { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); overflow: hidden; }
+.menu::backdrop { background: none; }
+.menu[open] { display: flex; flex-direction: column; }
+.menu-top { flex: none; height: 75px; padding: 14px clamp(16px, 3vw, 36px); background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, #fff; }
+.menu-top a { display: inline-block; font: 26px/1 var(--display); text-decoration: none; background: #fff; border: 3px solid var(--ink); padding: 11px 14px 6px; }
+.menu-top button { position: absolute; }
+.menu nav { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.menu nav a { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 clamp(16px, 3vw, 36px); background: var(--c); border-top: 4px solid var(--ink); text-decoration: none; }
+.menu nav span { position: relative; padding: .16em .2em 0; margin-left: -.2em; font: 400 min(7.4vh, 10.5vw)/.95 var(--display); white-space: nowrap; transition: transform .25s var(--land); }
+.menu nav small { font-size: clamp(15px, 1.4vw, 20px); text-align: right; }
+.menu nav a:focus-visible { outline-offset: -9px; }
+/* the section you are in is the selected layer */
+.menu nav [aria-current] span { background: #fff; box-shadow: 0 0 0 3px var(--ink); }
+.menu nav [aria-current] span::after { content: ''; position: absolute; inset: -8px; background: linear-gradient(#fff, #fff) 0 0, linear-gradient(#fff, #fff) 100% 0, linear-gradient(#fff, #fff) 0 100%, linear-gradient(#fff, #fff) 100% 100%; background-size: 9px 9px; background-repeat: no-repeat; filter: drop-shadow(0 0 0 #000) drop-shadow(1.5px 0 #000) drop-shadow(-1.5px 0 #000) drop-shadow(0 1.5px #000) drop-shadow(0 -1.5px #000); }
+@media (hover: hover) { .menu nav a:hover span { transform: translateX(.35em) rotate(-1.5deg); } }
+.menu-top, .menu nav a { transform: translateX(-102%); transition: transform .4s var(--ui); transition-delay: calc(var(--i, 0) * 22ms); }
+.menu nav a:nth-child(odd) { transform: translateX(102%); }
+.menu-top { transform: translateY(-102%); }
+.menu.in .menu-top, .menu.in nav a { transform: none; }
+@media (max-width: 760px) { .menu nav small { display: none; } .bar { padding-right: calc(16px + 82px); } .menu-btn, .menu-top button { padding: 0 13px; } }
+@media (max-width: 400px) { .bar-mark { font-size: 22px; padding: 13px 10px 8px; } .bar .btn:not([href]) span { padding-inline: 9px; font-size: 15px; } }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Footer ---------- */
+.foot { position: relative; overflow: hidden; display: grid; justify-items: center; padding: clamp(96px, 13vh, 120px) 18px 0; text-align: center; background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, var(--page); border-top: 4px solid var(--ink); }
+.foot h2 { font: 400 min(12vw, 140px)/.95 var(--display); -webkit-text-stroke: .14em #fff; paint-order: stroke fill; filter: drop-shadow(.04em .07em .03em #00000040); }
+.ways { list-style: none; margin: clamp(28px, 5vh, 48px) 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.ways li { display: grid; justify-items: start; background: #fff; border: 3px solid var(--ink); box-shadow: 5px 8px 3px #00000033; }
+.ways li:nth-child(1) { rotate: -1.5deg; --c: var(--pink); } .ways li:nth-child(2) { rotate: 1deg; --c: var(--green); } .ways li:nth-child(3) { rotate: -.6deg; --c: var(--yellow); }
+.ways b { justify-self: stretch; text-align: left; padding: 6px 16px; background: var(--c); border-bottom: 3px solid var(--ink); }
+.ways a, .ways span { padding: 13px 16px; font-size: clamp(16px, 1.5vw, 20px); }
+.foot .hosts { margin-top: clamp(32px, 6vh, 60px); }
+.well { position: relative; width: 100vw; height: clamp(300px, 54vh, 520px); margin-top: 28px; }
+.well svg { position: absolute; left: 50%; bottom: 0; width: 200vmax; height: 200vmax; margin: 0 0 -100vmax -100vmax; overflow: visible; pointer-events: none; }
+.well a { position: absolute; left: 50%; bottom: 0; translate: -50%; display: grid; place-items: center; width: 280px; height: 140px; padding-top: 26px; border-radius: 140px 140px 0 0; background: #000; color: #fff; font: 400 32px/1 var(--display); text-decoration: none; }
+.well a:focus-visible { outline-color: #fff; outline-offset: -12px; }
+@media (hover: hover) { .well a:hover { color: var(--yellow); } }
+.swallow { position: fixed; z-index: 20; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #000; transform: scale(0); pointer-events: none; }

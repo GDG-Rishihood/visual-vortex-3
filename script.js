@@ -106,7 +106,6 @@ function layout() {
   hero.style.pointerEvents = fall > .5 ? 'none' : '';
   cue.style.opacity = 1 - seg(p, 0, .05);
   peers.forEach(el => { el.style.opacity = 1 - seg(p, .03, .1); });
-  bar.classList.toggle('on', p > .2);
 }
 
 const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
@@ -115,6 +114,7 @@ const near = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 &
 
 /* Scenes that stay pinned while you scroll. draw(u) gets the distance scrolled into the section, in screens. */
 const scenes = [];
+const foot = $('#contact');
 function pinned(el, screens, draw) {
   let u = 0, fresh = true;
   scenes.push((time, k) => {
@@ -134,6 +134,8 @@ function frame(time) {
   cx = lerp(cx, mx, k * .5); cy = lerp(cy, my, k * .5);
   first = false;
   if (near(vortex)) { layout(); draw(time); }
+  // the footer has its own sign, so the bar makes room for it
+  bar.classList.toggle('on', p > .2 && foot.getBoundingClientRect().top > -40);
   if (window.aboutFrame) aboutFrame(time, k);
   if (window.lastFrame) lastFrame(time, k);
   if (window.challengeFrame) challengeFrame(time, k);

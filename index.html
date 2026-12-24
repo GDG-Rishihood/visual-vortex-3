@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="join.css">
 <link rel="stylesheet" href="timeline.css">
 <link rel="stylesheet" href="rules.css">
+<link rel="stylesheet" href="menu.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
 </head>
 <body>
@@ -24,6 +25,22 @@
   <a class="bar-mark" href="#top" aria-label="Visual Vortex 3.0, back to top">VV 3.0</a>
   <a class="btn btn-sm" data-register="Register"><span><b>Registrations </b>opening soon</span></a>
 </header>
+<button class="menu-btn" id="menu-btn" type="button" aria-haspopup="dialog" hidden>Menu</button>
+
+<!-- MENU: strips of paper that slide in over the page, and off again wherever you land -->
+<dialog class="menu" id="menu" aria-label="Sections">
+  <div class="menu-top"><a href="#top">VV 3.0</a><button type="button" id="menu-close">Close</button></div>
+  <nav>
+    <a href="#about" style="--c:#B8EEF9"><span>About</span><small>What it is</small></a>
+    <a href="#challenge" style="--c:#FF73B0"><span>The challenge</span><small>Six steps, two days</small></a>
+    <a href="#join" style="--c:#FFFFFF"><span>Who should join</span><small>Yes, you</small></a>
+    <a href="#last" style="--c:#00CDFF"><span>Last edition</span><small>600+ footfall</small></a>
+    <a href="#timeline" style="--c:#FF8C00"><span>Timeline</span><small>Registrations close 20 January</small></a>
+    <a href="#rules" style="--c:#00E05A"><span>Rules</span><small>Teams of 3-4</small></a>
+    <a href="#faq" style="--c:#FFE69C"><span>FAQs</span><small>Ten answers</small></a>
+    <a href="#contact" style="--c:#FFD200"><span>Contact</span><small>Talk to us</small></a>
+  </nav>
+</dialog>
 
 <main id="top">
   <section class="vortex" id="vortex">
@@ -263,13 +280,28 @@
       <details><summary>What do we hand in at the end?</summary><p>A redesigned experience with a working prototype or MVP, and a pitch to the jury covering your insights and decisions.</p></details>
       <details><summary>When do registrations open?</summary><p>In January 2027. They close on 20 January, and the event is on 23 and 24 January.</p></details>
     </div>
-    <div class="ask">
-      <h3>Still wondering?</h3>
-      <p>Write to <a href="mailto:gdg@rishihood.edu.in">gdg@rishihood.edu.in</a></p>
-      <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
-    </div>
   </section>
 </main>
+
+<!-- FOOTER: the vortex again, half under the edge of the page -->
+<footer class="foot" id="contact" aria-labelledby="foot-title">
+  <h2 id="foot-title">Still wondering?</h2>
+  <ul class="ways">
+    <li><b>Email</b><a href="mailto:gdg@rishihood.edu.in">gdg@rishihood.edu.in</a></li>
+    <li><b>Instagram</b><a href="https://www.instagram.com/gdgrishihood" target="_blank" rel="noopener">@gdgrishihood</a></li>
+    <li><b>Find us</b><span>Rishihood University, Sonipat</span></li>
+  </ul>
+  <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
+  <div class="hosts">
+    <img src="assets/rishihood.svg" alt="Rishihood University" width="218" height="80" loading="lazy">
+    <span class="gdg"><img src="assets/gdg-icon.svg" alt="" width="83" height="46"><img src="assets/gdg-word.svg" alt="Google Developer Groups" class="gdg-word"><b>Rishihood University</b></span>
+    <img src="assets/newton.png" alt="Newton School of Technology" width="211" height="63" loading="lazy">
+  </div>
+  <div class="well" id="well">
+    <a href="#top" id="again">Fall in again</a>
+  </div>
+</footer>
+<div class="swallow" id="swallow" aria-hidden="true"></div>
 <script src="script.js"></script>
 <script src="about.js"></script>
 <script src="last.js"></script>
@@ -277,5 +309,6 @@
 <script src="join.js"></script>
 <script src="timeline.js"></script>
 <script src="rules.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>
