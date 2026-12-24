@@ -37,7 +37,7 @@ $$('[data-letters]').forEach((line, row) => {
 ------------------------------------------------------------------- */
 const COLORS = ['#B8EEF9', '#00CDFF', '#1F87FC', '#FFE49C', '#FFD200', '#FF8C00', '#FED7D7', '#FF73B0', '#FE2B27', '#C0F7BE', '#00E05A', '#00AB47'];
 const PTS = 110;
-const vortex = $('#vortex'), hero = $('#hero'), scene = $('#scene'), cue = $('#cue'), bar = $('#bar'), peers = $$('.peer');
+const vortex = $('#vortex'), hero = $('#hero'), scene = $('#scene'), cue = $('#cue'), bar = $('#bar'), peers = $$("#vortex .peer");
 const canvas = $('#rings'), ctx = canvas.getContext('2d');
 let W = 0, H = 0, dpr = 1, p = 0, first = true;
 let mx = 0, my = 0, cx = 0, cy = 0, last = 0;
@@ -109,7 +109,9 @@ function layout() {
   bar.classList.toggle('on', p > .2);
 }
 
-const target = () => { const r = vortex.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const target = () => progress(vortex);
+const near = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
 function frame(time) {
   if (reduced.matches) return;
@@ -119,7 +121,8 @@ function frame(time) {
   if (Math.abs(p - target()) < .0005) p = target();
   cx = lerp(cx, mx, k * .5); cy = lerp(cy, my, k * .5);
   first = false;
-  layout(); draw(time);
+  if (near(vortex)) { layout(); draw(time); }
+  if (window.aboutFrame) aboutFrame(time, k);
   requestAnimationFrame(frame);
 }
 

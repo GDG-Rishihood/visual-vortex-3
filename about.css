@@ -1,0 +1,112 @@
+/* ---------- About: the paper sea ---------- */
+.about { position: relative; height: 820vh; margin-top: -100vh; margin-top: -100svh; }
+.sea-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.sea { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.says { position: absolute; inset: 84px 16px auto; display: grid; justify-items: center; align-items: start; text-align: center; pointer-events: none; }
+.says > * { grid-area: 1 / 1; }
+.say { margin-top: 72px; font: 400 min(11.4vw, 11vh, 104px)/.98 var(--display); -webkit-text-stroke: .16em #fff; paint-order: stroke fill; filter: drop-shadow(.04em .07em .03em #00000040); }
+.flaw { display: inline-block; transform-origin: 4% 60%; }
+.narrow { display: none; }
+
+/* Words are slapped on like stickers and peeled away */
+html:not(.still) .says > * { opacity: 0; transform: translateY(-40px) rotate(-7deg) scale(1.5); transition: transform .28s ease-in, opacity .2s .06s; }
+html:not(.still) .says > .on { opacity: 1; transform: none; transition: transform .45s var(--land), opacity .1s; }
+html:not(.still) .flaw { animation: hang 2.6s ease-in-out infinite alternate; }
+@keyframes hang { from { transform: rotate(9deg); } to { transform: rotate(17deg); } }
+
+/* Broken bits of interface */
+.bits { position: absolute; inset: 0; pointer-events: none; }
+.bits.top { z-index: 2; }
+.says, .hosts-copy { z-index: 3; }
+.bit { position: absolute; left: 0; top: 0; display: grid; place-items: center; will-change: transform; font-size: 17px; line-height: 1; white-space: nowrap; }
+.bit[data-to] { grid-template: 100% / 100%; }
+.bit > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 10px; border: 3px solid var(--ink); background: #fff; }
+.bad { position: relative; padding: 13px 16px; box-shadow: 4px 7px 2px #00000040; }
+.good { width: 100%; height: 100%; }
+.bit:not(.ok) .good, .bit.ok .bad { visibility: hidden; }
+[data-to=search] .bad { color: #a8a8a8; padding-right: 74px; }
+[data-to=search] .bad u { position: absolute; right: -16px; top: 12px; width: 30px; height: 30px; border: 3px solid var(--ink); border-radius: 50%; background: var(--cyan); rotate: 200deg; }
+[data-to=search] .good { justify-content: flex-start; padding: 0 12px; }
+[data-to=status] .bad { background: #FE2B27; }
+[data-to=status] .good { background: var(--green); }
+.bit s { display: block; width: 46px; height: 26px; border: 3px solid var(--ink); border-radius: 20px; background: #ddd; position: relative; }
+.bit s::after { content: ''; position: absolute; width: 20px; height: 20px; left: 0; top: 0; border-radius: 50%; background: var(--ink); }
+.bad s::after { left: 30px; top: -19px; }
+.good s { background: var(--green); }
+.good s::after { left: 20px; }
+[data-to=stars] .bad { font-size: 26px; rotate: 180deg; background: #FFE69C; }
+[data-to=stars] .good { font-size: 19px; letter-spacing: 1px; background: var(--yellow); }
+[data-to=button] .bad { background: var(--pink); font-size: 13px; padding: 20px 6px 8px 44px; }
+[data-to=button] .good { background: var(--pink); font-size: 19px; font-weight: 700; }
+.bit:nth-child(6) .bad { font: 400 46px/1 var(--display); padding: 14px 16px 4px; background: var(--cyan); }
+.bit:nth-child(7) .bad em { width: 60px; height: 14px; border: 3px solid var(--ink); background: linear-gradient(90deg, var(--ink) 82%, #fff 0); }
+.bit:nth-child(8) .bad { background: #FED7D7; }
+.bit:nth-child(9) .bad { background: var(--yellow); }
+
+/* The repaired screen */
+.fig { position: absolute; left: 50%; top: 0; width: min(640px, calc(100% - 36px)); margin-left: max(-320px, -50% + 18px); padding: 20px; background: #fff; border: 4px solid var(--ink); display: grid; gap: 18px; will-change: transform; }
+html:not(.still) .fig { visibility: hidden; }
+.fig > i { position: absolute; width: 23px; height: 23px; background: #fff; border: 2px solid var(--ink); translate: -50% -50%; left: -2px; top: -2px; }
+.fig > i:nth-of-type(2n) { left: calc(100% + 2px); }
+.fig > i:nth-of-type(n+3) { top: calc(100% + 2px); }
+.fig p { font-size: 18px; line-height: 1.5; }
+.fig-row { display: flex; gap: 14px; }
+.slot { height: 48px; width: 138px; background: repeating-linear-gradient(45deg, #0000 0 6px, #00c9fb40 6px 8px); }
+.slot.grow { flex: 1; width: auto; }
+.stamp { position: absolute; right: -118px; top: 40%; padding: 16px 18px 8px; font: 400 34px/1 var(--display); background: var(--yellow); border: 4px solid var(--ink); rotate: 9deg; box-shadow: 5px 9px 3px #00000040; }
+.mate { position: absolute; }
+.m1 { --c: var(--pink); left: -22%; top: 16%; }
+.m2 { --c: var(--green); left: 101%; top: 78%; animation-delay: -4s; }
+.m3 { --c: var(--orange); left: -28%; top: 88%; animation-delay: -7s; }
+html:not(.still) .stamp { transform: scale(2.4) rotate(-30deg); opacity: 0; }
+html:not(.still) .stamped .stamp { transform: none; opacity: 1; transition: transform .35s var(--land), opacity .1s; }
+html:not(.still) .mate { scale: 0; transition: scale .3s var(--land); }
+html:not(.still) .stamped .mate { scale: 1; }
+
+/* Boats */
+.boat { position: absolute; left: 0; top: 0; width: 260px; display: grid; justify-items: center; transform-origin: 50% 92%; will-change: transform; }
+.boat svg { display: block; width: 100%; }
+.flag { position: relative; padding: 16px 20px; margin-bottom: 26px; background: #fff; border: 4px solid var(--ink); box-shadow: 5px 8px 3px #00000040; }
+.flag::after { content: ''; position: absolute; left: calc(50% - 3px); top: calc(100% + 4px); width: 6px; height: 34px; background: var(--ink); }
+.flag img { display: block; height: 58px; width: auto; }
+.hosts-copy { position: absolute; inset: auto 0 0; height: 31%; }
+.host { position: absolute; top: 0; width: min(38%, 500px); text-align: center; }
+.host-1 { left: 28%; translate: -50%; } .host-2 { left: 72%; translate: -50%; }
+.host h3 { margin: 0 0 10px; font: 400 clamp(26px, 2.8vw, 40px)/1 var(--display); }
+.host p { font-size: clamp(16px, 1.35vw, 20px); text-wrap: balance; }
+html:not(.still) .host { opacity: 0; transform: translateY(60px); transition: transform .45s var(--ui), opacity .2s; }
+html:not(.still) .host.on { opacity: 1; transform: none; }
+
+@media (max-width: 900px) { .mate { display: none; } .stamp { right: -8px; top: -34px; } }
+@media (max-width: 760px) {
+  .narrow { display: inline; }
+  .say { font-size: min(11vw, 8.4vh); margin-top: 68px; }
+  .fig { padding: 14px; gap: 12px; }
+  .fig p { font-size: 15.5px; line-height: 1.42; }
+  .fig-row { flex-wrap: wrap; gap: 10px; }
+  .slot { height: 42px; width: calc(50% - 5px); }
+  .fig-row:first-of-type .slot { width: 108px; }
+  .fig-row:last-of-type .grow { flex: 0 0 100%; }
+  .bit { font-size: 15px; }
+  .stamp { right: -8px; top: -30px; font-size: 26px; padding: 12px 12px 5px; }
+  .boat { width: 210px; }
+  .host { width: calc(100% - 40px); left: 50%; }
+  .host p { font-size: 17px; }
+}
+
+/* Reduced motion or no JavaScript: the same story as a still page */
+.still .about { height: auto; margin: 0; }
+.still .sea-stage { position: relative; height: auto; display: grid; justify-items: center; gap: 44px; padding: 40px 18px 0; }
+.still .sea, .still .boat, .still .says > :nth-child(3), .still .says > :last-child { display: none; }
+.still .says { position: static; order: -1; gap: 14px; }
+.still .says > * { grid-area: auto; margin-top: 0; }
+.still .say ~ .say { margin-top: 34px; }
+.still .flaw { transform: rotate(9deg); margin-right: .1em; }
+.still .fig { position: relative; left: auto; margin: 0; }
+.still .bits { display: none; }
+.still .slot { background: none; }
+.still .slot .bit { position: static; width: 100%; height: 100%; }
+.still .slot .good { visibility: visible; }
+.still .slot .bad { display: none; }
+.still .hosts-copy { position: static; height: auto; justify-self: stretch; margin: 0 -18px; padding: 56px 20px 72px; background: #FFA700; border-top: 4px solid var(--ink); display: flex; flex-wrap: wrap; gap: 44px; justify-content: center; }
+.still .host { position: static; translate: none; width: min(100%, 440px); }
