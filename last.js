@@ -65,6 +65,15 @@
     g.restore();
   }
 
+  // captions ride on a layer of their own, so the next photo can never cover one
+  const layer = document.createElement('div');
+  layer.className = 'caps'; layer.setAttribute('aria-hidden', 'true');
+  prints.forEach(b => {
+    b.cap = document.createElement('div'); b.cap.className = 'cap';
+    b.cap.append(b.el.querySelector('p').cloneNode(true)); layer.append(b.cap);
+  });
+  stage.append(layer);
+
   function render() {
     // opening view, then one stop per print, then the centre
     const s = seg(q, .17, .87) * (N - 1), i = Math.min(N - 2, Math.floor(s)), f = s - i;
@@ -80,7 +89,7 @@
     swirl(Math.pow(seg(q, 0, .085), 1.5), x0, y0, -c * .55 - q * 5 - now * .00005);
 
     const shown = seg(q, .042, .094);
-    prints.forEach(({ el, w, h }, k) => {
+    prints.forEach(({ el, cap, w, h }, k) => {
       const d = k - c, deep = Math.pow(SHRINK, d);
       // at first the prints circle the title; then the ring winds up into the spiral
       const pop = out(clamp(shown * 2.4 - k * .14)), ring = (narrow.matches ? .4 : .3) * Math.pow(.98, k) * pop;
@@ -92,7 +101,9 @@
       const seen = z > .02 && z < 5 && x + reach > 0 && x - reach < W && y + reach > 0 && y - reach < H;
       el.style.visibility = seen ? 'visible' : 'hidden';
       if (seen) el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${r}deg) scale(${z})`;
-      el.classList.toggle('on', q > .14 && q < .89 && Math.abs(d) < .3);
+      const on = q > .14 && q < .89 && Math.abs(d) < .3;
+      el.classList.toggle('on', on); cap.classList.toggle('on', on);
+      cap.style.cssText = `width:${w}px;height:${h}px;transform:${el.style.transform}`;
     });
 
     title.classList.toggle('on', q > .062 && q < .115);
