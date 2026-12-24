@@ -54,6 +54,12 @@
   let due = 0;
   addEventListener('scroll', () => { due ||= setTimeout(() => { due = 0; mark(); }, 120); }, { passive: true });
   addEventListener('resize', mark);
+
+  // phones: the button that is always there moves the page on by most of a screen
+  const down = $('#down');
+  down.addEventListener('click', () => scrollBy({ top: innerHeight * .85, behavior: reduced.matches ? 'instant' : 'smooth' }));
+  new IntersectionObserver(([e]) => down.classList.toggle('end', e.isIntersecting), { rootMargin: '0px 0px -35% 0px' }).observe(foot);
+
   // the tabs change width when the bar or the Summary button arrives
   new ResizeObserver(centre).observe(box);
   mark();

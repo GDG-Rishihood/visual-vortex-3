@@ -61,7 +61,7 @@
   let W = 0, w = 0, lastTime = 0;
   function measure() {
     W = stage.clientWidth;
-    w = narrow.matches ? Math.min(W * .62, stage.clientHeight * .25) : stage.clientHeight * .305;
+    w = narrow.matches ? Math.min(W * .62, stage.clientHeight * .215) : stage.clientHeight * .305;
     stage.style.setProperty('--w', w + 'px');
   }
 

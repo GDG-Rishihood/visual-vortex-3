@@ -22,7 +22,7 @@ html:not(.still) .people .on > p { transition-delay: .08s; }
   .join .label { top: 84px; }
   .rows { top: calc(48% - var(--w) * 1.04 + 16px); }
   .people { gap: 8px; }
-  .people h3 { font-size: min(12vw, 8vh); }
+  .people h3 { font-size: min(10vw, 8vh); }
   .pick b { left: 50%; top: auto; bottom: calc(100% + 12px); translate: -50%; }
 }
 .still .join { height: auto; margin: 0; }
@@ -35,5 +35,5 @@ html:not(.still) .people .on > p { transition-delay: .08s; }
   html:not(.still) .join .label { top: 72px; }
   html:not(.still) .pick b { top: 8px; bottom: auto; left: calc(100% + 10px); translate: none; font-size: 13px; white-space: normal; width: 74px; }
   html:not(.still) .rows { top: calc(46% - var(--w) * 1.04 + 8px); }
-  html:not(.still) .people h3 { font-size: min(11vw, 6.6vh); }
+  html:not(.still) .people h3 { font-size: min(10vw, 5.6vh); }
 }

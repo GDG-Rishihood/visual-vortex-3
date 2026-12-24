@@ -15,8 +15,25 @@
 @media (min-width: 761px) {
   .bar-on .tabs { transform: translateX(190px); max-width: calc(100vw - var(--side) * 2 - 92px - 190px - 168px); }
 }
-/* phones: the Menu button is enough */
-@media (max-width: 760px) { .bar, .tabs { display: none; } }
+/* phones: the logo, the Menu button and a way down, all the time */
+.down { display: none; }
+@media (max-width: 760px) {
+  .tabs, .bar .btn { display: none; }
+  .bar { transform: none; visibility: visible; pointer-events: none; }
+  .bar-mark { pointer-events: auto; }
+  .down { position: fixed; z-index: 8; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50%; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; font: 700 15px/1 var(--mono); color: var(--ink); white-space: nowrap; background: var(--yellow); border: 3px solid var(--ink); border-radius: 4px; cursor: pointer; transition: transform .3s var(--ui), visibility .3s; }
+  .down::after { content: ''; width: 9px; height: 9px; margin-top: -5px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg; }
+  html:not(.still) .down::after { animation: nudge 1.6s ease-in-out infinite; }
+  .down:active { translate: -50% 2px; }
+  /* the footer is the end of the page */
+  .down.end { transform: translateY(90px); visibility: hidden; }
+  .cue { display: none; }
+  /* room for it at the bottom of the scenes */
+  html:not(.still) .people { bottom: 70px; }
+  html:not(.still) .hosts-copy { height: calc(31% + 26px); }
+  .reading span { bottom: 66px; }
+}
+@keyframes nudge { 50% { transform: translate(3px, 3px); } }
 /* the sheet that covers a jump */
 .wipe { position: fixed; z-index: 9; inset: 0; background: var(--c); border: solid var(--ink); border-width: 0 4px; transform: translateX(102%); pointer-events: none; }
 
