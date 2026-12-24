@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="still">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Vortex 3.0 | Design-first hackathon, 23-24 January 2027</title>
+<meta name="description" content="A design-first hackathon at Rishihood University. Find the UX flaws in real products, redesign them and build a working prototype. 23-24 January 2027.">
+<meta name="theme-color" content="#B8EEF9">
+<link rel="icon" href="assets/gdg-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..800&family=Luckiest+Guy&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="bar-mark" href="#top" aria-label="Visual Vortex 3.0, back to top">VV 3.0</a>
+  <a class="btn btn-sm" data-register href="https://unstop.com/"><span>Register</span></a>
+</header>
+
+<main id="top">
+  <section class="vortex" id="vortex">
+    <div class="stage">
+      <div class="hero" id="hero">
+        <p class="label"><span>Design-first hackathon</span></p>
+        <h1 class="sticker" aria-label="Visual Vortex 3.0">
+          <span class="line" data-letters>VISUAL</span>
+          <span class="line" data-letters>VORTEX 3.0</span>
+        </h1>
+        <p class="date">23rd - 24th January 2027</p>
+        <div class="cta">
+          <a class="btn" data-register href="https://unstop.com/"><span>Register on Unstop</span></a>
+          <p>Rishihood University, Sonipat</p>
+        </div>
+        <div class="hosts">
+          <img src="assets/rishihood.svg" alt="Rishihood University" width="218" height="80">
+          <span class="gdg"><img src="assets/gdg-icon.svg" alt="" width="83" height="46"><img src="assets/gdg-word.svg" alt="Google Developer Groups" class="gdg-word"><b>Rishihood University</b></span>
+          <img src="assets/newton.png" alt="Newton School of Technology" width="211" height="63">
+        </div>
+      </div>
+      <div class="scene" id="scene">
+        <h2><i></i><i></i><i></i><i></i>We put design at the centre</h2>
+        <p>Not as decoration. As the foundation of great products.</p>
+      </div>
+      <canvas id="rings" aria-hidden="true"></canvas>
+      <div class="peer peer-a" aria-hidden="true"><i></i><span>Designer</span></div>
+      <div class="peer peer-b" aria-hidden="true"><i></i><span>Developer</span></div>
+      <div class="peer peer-c" aria-hidden="true"><i></i><span>Product thinker</span></div>
+      <p class="cue" id="cue" aria-hidden="true">Scroll to fall in</p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
