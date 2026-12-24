@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="rules.css">
 <link rel="stylesheet" href="menu.css">
 <link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="fun.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
 </head>
 <body>
@@ -64,6 +65,7 @@
     <a href="#timeline" style="--c:#FF8C00"><span>Timeline</span><small>Registrations close 20 January</small></a>
     <a href="#rules" style="--c:#00E05A"><span>Rules</span><small>Solo or up to 4</small></a>
     <a href="#faq" style="--c:#FFE69C"><span>FAQs</span><small>Entry is free</small></a>
+    <a href="#pass" style="--c:#FF73B0"><span>Your pass</span><small>Show you're coming</small></a>
     <a href="#contact" style="--c:#FFD200"><span>Contact</span><small>Talk to us</small></a>
   </nav>
 </dialog>
@@ -389,6 +391,31 @@
       <details><summary>When do registrations open?</summary><p>In January 2027. They close on 20 January, and the event is on 23 and 24 January.</p></details>
     </div>
   </section>
+
+  <!-- PASS: a picture to share. Drawn in the browser; nothing is sent anywhere -->
+  <section class="pass" id="pass" aria-labelledby="pass-title" hidden>
+    <h2 id="pass-title">Make your pass</h2>
+    <div class="pass-in">
+      <form id="pass-form" autocomplete="off">
+        <label for="pass-name">Your name</label>
+        <input id="pass-name" type="text" maxlength="26" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        <fieldset><legend>You are</legend><div class="roles" id="pass-roles"></div></fieldset>
+        <div class="wardrobe" role="group" aria-labelledby="wardrobe-title">
+          <p id="wardrobe-title"><b>Your outfit</b></p>
+          <div class="rails" id="rails"></div>
+          <div class="closet"><div class="mirror" id="mirror" aria-hidden="true"></div><div class="hangers" id="hangers"></div></div>
+          <button class="pass-btn" id="pass-mix" type="button">Surprise me</button>
+        </div>
+        <div class="pass-out">
+          <button class="pass-btn go" id="pass-share" type="button" hidden>Share</button>
+          <button class="pass-btn go" id="pass-save" type="button">Save the picture</button>
+        </div>
+        <p class="pass-note" id="pass-note" role="status"></p>
+        <p>Sized for an Instagram story. It's just for fun: it doesn't register you, and your name stays on this device.</p>
+      </form>
+      <canvas id="pass-card" width="1080" height="1920" role="img" aria-label="Preview of your pass"></canvas>
+    </div>
+  </section>
 </main>
 
 <!-- FOOTER: the vortex again, half under the edge of the page -->
@@ -400,6 +427,7 @@
     <li><b>Find us</b><span>Rishihood University, Sonipat</span></li>
   </ul>
   <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
+  <div class="album" id="album" hidden></div>
   <div class="hosts">
     <img src="assets/rishihood.svg" alt="Rishihood University" width="218" height="80" loading="lazy">
     <span class="gdg"><img src="assets/gdg-icon.svg" alt="" width="83" height="46"><img src="assets/gdg-word.svg" alt="Google Developer Groups" class="gdg-word"><b>Rishihood University</b></span>
@@ -419,6 +447,8 @@
 <script src="rules.js"></script>
 <script src="menu.js"></script>
 <script src="nav.js"></script>
+<script src="fun.js"></script>
+<script src="pass.js"></script>
 <!-- Vercel Web Analytics: this path only exists on Vercel, so it does nothing when run locally -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>

@@ -45,6 +45,8 @@
     HAND(4) + `<path d="M104 90h32v56h-32ZM164 90h32v56h-32Z" fill="#fff"/><path d="M104 108h32M164 108h32" stroke="#FE2B27" stroke-width="7"/><path d="M100 -4H200L208 92H158L150 40 142 92H92Z" fill="#000"/><path d="M108 0l-6 90M192 0l6 90" stroke="#00E05A" stroke-width="7"/>` + shoes('#00CDFF'),
     HAND(5) + trousers('#FF73B0') + '<g fill="#fff"><circle cx="116" cy="40" r="9"/><circle cx="122" cy="96" r="9"/><circle cx="184" cy="34" r="9"/><circle cx="180" cy="92" r="9"/></g>' + shoes('#1F87FC')
   ];
+  // the wardrobe on the pass is made of the same pieces (see pass.js)
+  window.paper = { HEADS, BODIES, LEGS, SKIN, BG, face, eyes, smile, torso, trousers, shoes, HAND };
   const art = (inner, i) => `<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="180" fill="${BG[i]}"/><g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${inner}</g><path d="M0 0V180" stroke="#000" stroke-width="6"/></svg>`;
   const strips = [HEADS, BODIES, LEGS].map((set, r) => {
     const el = document.createElement('span');

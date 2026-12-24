@@ -20,6 +20,7 @@
       at = id;
       links.forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
       centre();
+      react(id);
     }
   }
   function centre() {
@@ -78,34 +79,64 @@
     land = down.animate([{ translate: '-50%' }, { translate: '-50%', offset: .76 }, { translate: '-50% 6px', offset: .85 }, { translate: '-50%' }], 620);
     jump.onfinish = () => hopper.classList.remove('up');
   }
-  /* What the character thinks about, one line after another. Keep each under about 40 letters: the cloud holds two rows. */
-  const THOUGHTS = [
-    'The largest design x tech hackathon!',
-    '600+ footfall last year',
-    'Are you coming this year?',
-    'Entry fee? Nope, it is free',
-    'Need to code? Not at all',
-    '₹75,000+ prize pool last year',
-    "Don't miss out!",
-    'No team? Come solo',
-    'Any college, any year',
-    '23-24 January. Save the date!',
-    'Hungry? Two meals are on us',
-    'Registrations close 20 January'
-  ];
+  /* What the character thinks about. Keep each line under about 40 letters: the cloud holds two rows.
+     It starts with the section you are in, then carries on with the ones for anywhere. */
+  // days until the 23rd, by the date in India
+  const DAY = 864e5, INDIA = 5.5 * 36e5;
+  const daysLeft = (now = Date.now()) => Date.UTC(2027, 0, 23) / DAY - Math.floor((now + INDIA) / DAY);
+  const countdown = d => d > 1 ? `${d} days to go!` : d === 1 ? 'It starts tomorrow!' : d > -2 ? 'It is happening right now!' : 'That was Visual Vortex 3.0!';
+  function lines(d = daysLeft()) {
+    const open = d > 2, before = d > 0;
+    return {
+      anywhere: [
+        'The largest design x tech hackathon!',
+        countdown(d),
+        '600+ footfall last year',
+        before && 'Are you coming this year?',
+        'Psst. 6 stickers are hidden here',
+        'Entry fee? Nope, it is free',
+        'Need to code? Not at all',
+        '₹75,000+ prize pool last year',
+        before && "Don't miss out!",
+        'No team? Come solo',
+        'Any college, any year',
+        before && '23-24 January. Save the date!',
+        'Hungry? Two meals are on us',
+        open && 'Registrations close 20 January'
+      ],
+      about: ['"Serach"? Who designed that?', 'Broken buttons in, good ones out'],
+      challenge: ['Hard hat on. Six steps!', 'Bonk! I pushed it too'],
+      join: ['Which one are you?', 'Tap a strip. Mix us up!'],
+      last: ['Say cheese!', 'You could be in the next photos'],
+      timeline: [countdown(d), open && 'Registrations close 20 January'],
+      rules: ['I measured it. Twice.', 'AI is allowed, by the way'],
+      faq: ['Good question!', 'Someone left food in a note...'],
+      pass: ['Make one, then show it off', 'Raid the wardrobe!'],
+      contact: ['Got a question? Ask us']
+    };
+  }
   // one on the phone button, one by the logo on wide screens
   const clouds = $$('.cloud'), show = on => clouds.forEach(c => c.classList.toggle('on', on));
-  let next = 0, timer;
+  let next = 0, step = 0, timer, settle;
   function think() {
     clearTimeout(timer);
     show(false);
     timer = setTimeout(() => {
-      const line = THOUGHTS[next++ % THOUGHTS.length];
+      const all = lines(), here = (all[at] || []).filter(Boolean), rest = all.anywhere.filter(Boolean);
+      const line = step < here.length ? here[step++] : rest[next++ % rest.length];
       clouds.forEach(c => { c.lastElementChild.textContent = line; });
       show(true);
       timer = setTimeout(() => { show(false); timer = setTimeout(think, 1800); }, 3800);
     }, 260);
   }
+  // a new section: new gear at once (see fun.css), and a new thought when the scrolling settles
+  function react(id) {
+    root.dataset.at = id || 'top';
+    step = 0;
+    clearTimeout(settle);
+    settle = setTimeout(think, 400);
+  }
+  nav.lines = lines;
   timer = setTimeout(think, 1500);
 
   new IntersectionObserver(([e]) => down.classList.toggle('end', e.isIntersecting), { rootMargin: '0px 0px -35% 0px' }).observe(foot);
