@@ -20,6 +20,24 @@
 
   const bits = $$('.bit').map((el, i) => ({ el, i, slot: el.dataset.to ? $(`[data-slot=${el.dataset.to}]`) : null, tx: 0, ty: 0, w: 0, h: 0 }));
 
+  // "Two days in the vortex." is cut into letters so the whirlpool can take them one at a time
+  const drain = $('#drain'), letters = [];
+  {
+    const read = document.createElement('span'), show = document.createElement('span');
+    read.className = 'drain-read'; read.textContent = drain.textContent.replace(/\s+/g, ' ');
+    show.setAttribute('aria-hidden', 'true');
+    for (const node of [...drain.childNodes]) {
+      if (node.nodeType !== 3) { show.append(node); continue; }
+      for (const ch of node.textContent) {
+        if (!ch.trim()) { show.append(' '); continue; }
+        const el = document.createElement('span');
+        el.className = 'drain-l'; el.textContent = el.dataset.l = ch;
+        show.append(el); letters.push({ el, x: 0, y: 0 });
+      }
+    }
+    drain.replaceChildren(read, show);
+  }
+
   function measure() {
     W = stage.clientWidth; H = stage.clientHeight;
     S = Math.min(devicePixelRatio || 1, 1.5);
@@ -28,6 +46,10 @@
     const say = words[3], top = 84 + 72 + say.offsetHeight + 26, room = H * .84 - top;
     figFit = Math.min(1, room / fig.offsetHeight);
     figY = top + Math.max(0, (room - fig.offsetHeight) * .4);
+    for (const l of letters) {
+      l.x = l.el.offsetWidth / 2; l.y = l.el.offsetHeight / 2;
+      for (let p = l.el; p && p !== stage; p = p.offsetParent) { l.x += p.offsetLeft; l.y += p.offsetTop; }
+    }
     const left = fig.offsetLeft, border = 4;
     for (const b of bits) {
       if (!b.slot) { b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; continue; }
@@ -137,6 +159,19 @@
     el.style.transform = `translate(${x - b.w / 2}px, ${y - b.h / 2}px) rotate(${r}deg) scale(${s})`;
   }
 
+  /* The last letter is caught first and the rest follow it round and down */
+  function placeLetter(l, i) {
+    const t = seg(q, .455 + (letters.length - 1 - i) * .0012, .497 + (letters.length - 1 - i) * .0012);
+    l.el.style.visibility = t < 1 ? '' : 'hidden';
+    if (t <= 0 || t >= 1) { l.el.style.transform = ''; return; }
+    const e = Math.pow(t, 1.7), flat = narrow.matches ? 1 : .72, cx = W / 2, cy = H * .565;
+    const dx = l.x - cx, dy = (l.y - cy) / flat, turn = e * 6.5;
+    const a = Math.atan2(dy, dx) + turn, far = Math.hypot(dx, dy);
+    // on phones, tuck in before swinging past the edge
+    const r = lerp(far, Math.min(far, W * .43), clamp(turn / .7)) * (1 - e);
+    l.el.style.transform = `translate(${cx + Math.cos(a) * r - l.x}px, ${cy + Math.sin(a) * r * flat - l.y}px) rotate(${turn}rad) scale(${1 - e * .92})`;
+  }
+
   const exit = () => -Math.pow(seg(q, .785, .85), 2) * H * 1.1;
 
   function render() {
@@ -156,6 +191,7 @@
     // in the whirlpool the bits ride on top; otherwise they sit half in the water
     bitsBox.classList.toggle('top', q > .3 && q < .54 || q > .64);
     bits.forEach(placeBit);
+    letters.forEach(placeLetter);
 
     const show = smooth(.565, .605);
     fig.style.visibility = show > 0 && q < .86 ? 'visible' : 'hidden';

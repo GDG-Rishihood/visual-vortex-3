@@ -14,6 +14,9 @@
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="last.css">
 <link rel="stylesheet" href="challenge.css">
+<link rel="stylesheet" href="join.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="rules.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
 </head>
 <body>
@@ -96,47 +99,13 @@
       <div class="says">
         <p class="label" data-from=".05" data-until=".79"><span>About Visual Vortex</span></p>
         <h2 class="say" id="about-title" data-from=".075" data-until=".3">Real products. <br>Real <span class="flaw">flaws.</span></h2>
-        <p class="say" data-from=".39" data-until=".535">Two days <br>in the vortex.</p>
+        <p class="say" id="drain" data-from=".38" data-until=".53">Two days <br>in the vortex.</p>
         <p class="say" data-from=".585" data-until=".79">Better products <br class="narrow">come out.</p>
         <p class="label" data-from=".84" data-until="2"><span>Your hosts</span></p>
       </div>
       <div class="hosts-copy">
         <div class="host host-1"><h3>Rishihood University</h3><p>India's first and only impact university. We nurture passionate learners of today to solve the big questions of tomorrow.</p></div>
         <div class="host host-2"><h3>Newton School of Technology</h3><p>A revolutionary new educational institution that is changing the way people learn technology.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LAST EDITION: fall through the photos to the centre of the spiral -->
-  <section class="last" id="last" aria-labelledby="last-h">
-    <div class="last-stage" id="last-stage">
-      <canvas id="swirl" aria-hidden="true"></canvas>
-      <div class="last-title" id="last-title">
-        <p class="label"><span>Our previous edition</span></p>
-        <h2 id="last-h">Last time, <br>in here.</h2>
-      </div>
-      <ol class="prints">
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/hall.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="A speaker on the auditorium stage, facing rows of students"><p>It began in this hall</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/lamp.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="Two people at the ceremonial lamp in front of the Visual Vortex 2.0 screen"><p>We lit the lamp</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/stuck.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Three teammates leaning over one laptop, one scratching their head"><p>Teams got stuck</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/paper.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A hand writing notes on paper beside a laptop"><p>Went back to paper</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/unstuck.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student standing at a laptop while a teammate works behind"><p>Got unstuck</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/build.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student writing notes beside a laptop in a busy classroom"><p>Kept building</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/screen.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student in headphones working on a laptop"><p>Moved some pixels</p></li>
-        <li class="print tall"><i></i><i></i><i></i><i></i><img src="assets/last/break.jpg" width="866" height="1300" loading="lazy" decoding="async" alt="A smiling student in a red hoodie holding a cup"><p>Took a break</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/guitar.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student playing guitar with a crowd around"><p>Found a guitar</p></li>
-        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/sing.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student singing among friends"><p>And got loud</p></li>
-      </ol>
-      <div class="core" id="core">
-        <p>Visual Vortex 2.0, 17th - 18th January 2026</p>
-        <h3>Next time, <br>you're in the photos</h3>
-        <dl class="facts">
-          <div><dt>footfall</dt><dd>600+</dd></div>
-          <div><dt>days of building</dt><dd>2</dd></div>
-          <div><dt>people in a team</dt><dd>3-4</dd></div>
-          <div><dt>prize pool</dt><dd>₹75,000+</dd></div>
-        </dl>
-        <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
       </div>
     </div>
   </section>
@@ -189,10 +158,124 @@
       </ol>
     </div>
   </section>
+
+  <!-- WHO SHOULD JOIN: through the door, a line-up cut into three strips -->
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="join-stage" id="join-stage">
+      <h2 class="label" id="join-title"><span>Who should join?</span></h2>
+      <div class="rows" id="rows">
+        <button class="row" type="button" aria-label="Swap the heads"></button>
+        <button class="row" type="button" aria-label="Swap the bodies"></button>
+        <button class="row" type="button" aria-label="Swap the legs"></button>
+        <span class="pick" aria-hidden="true"><i></i><i></i><i></i><i></i><b>Tap a strip to mix</b></span>
+      </div>
+      <ul class="people">
+        <li><h3>UI/UX designers</h3><p>You notice when it's 2px off.</p></li>
+        <li><h3>Design enthusiasts</h3><p>You screenshot apps for fun.</p></li>
+        <li><h3>Product thinkers</h3><p>You keep asking why.</p></li>
+        <li><h3>Creative problem solvers</h3><p>You fix it with whatever's there.</p></li>
+        <li><h3>Innovation seekers</h3><p>You try things before they launch.</p></li>
+        <li><h3>Anyone curious about UX</h3><p>No title needed. Just show up.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LAST EDITION: fall through the photos to the centre of the spiral -->
+  <section class="last" id="last" aria-labelledby="last-h">
+    <div class="last-stage" id="last-stage">
+      <canvas id="swirl" aria-hidden="true"></canvas>
+      <div class="last-title" id="last-title">
+        <p class="label"><span>Our previous edition</span></p>
+        <h2 id="last-h">Last time, <br>in here.</h2>
+      </div>
+      <ol class="prints">
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/hall.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="A speaker on the auditorium stage, facing rows of students"><p>It began in this hall</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/lamp.jpg" width="1400" height="787" loading="lazy" decoding="async" alt="Two people at the ceremonial lamp in front of the Visual Vortex 2.0 screen"><p>We lit the lamp</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/stuck.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Three teammates leaning over one laptop, one scratching their head"><p>Teams got stuck</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/paper.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A hand writing notes on paper beside a laptop"><p>Went back to paper</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/unstuck.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student standing at a laptop while a teammate works behind"><p>Got unstuck</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/build.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student writing notes beside a laptop in a busy classroom"><p>Kept building</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/screen.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student in headphones working on a laptop"><p>Moved some pixels</p></li>
+        <li class="print tall"><i></i><i></i><i></i><i></i><img src="assets/last/break.jpg" width="866" height="1300" loading="lazy" decoding="async" alt="A smiling student in a red hoodie holding a cup"><p>Took a break</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/guitar.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student playing guitar with a crowd around"><p>Found a guitar</p></li>
+        <li class="print"><i></i><i></i><i></i><i></i><img src="assets/last/sing.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A student singing among friends"><p>And got loud</p></li>
+      </ol>
+      <div class="core" id="core">
+        <p>Visual Vortex 2.0, 17th - 18th January 2026</p>
+        <h3>Next time, <br>you're in the photos</h3>
+        <dl class="facts">
+          <div><dt>footfall</dt><dd>600+</dd></div>
+          <div><dt>days of building</dt><dd>2</dd></div>
+          <div><dt>people in a team</dt><dd>3-4</dd></div>
+          <div><dt>prize pool</dt><dd>₹75,000+</dd></div>
+        </dl>
+        <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE: a tear-off calendar the size of the screen -->
+  <section class="time" id="timeline" aria-labelledby="time-title">
+    <div class="time-stage" id="time-stage">
+      <h2 class="time-title" id="time-title">Timeline</h2>
+      <ol class="sheets">
+        <li class="sheet " style="--c:#00CDFF"><b>JAN</b><span>2027</span><h3>Registrations open</h3><p>Get your team of 3-4 together.</p></li>
+        <li class="sheet " style="--c:#FF73B0"><b>20</b><span>Wednesday, January</span><h3>Registrations close</h3><p>Final deadline. After this the list is shut.</p></li>
+        <li class="sheet quick" style="--c:#fff"><b>21</b><span>Thursday, January</span><h3>Sleep</h3></li>
+        <li class="sheet quick" style="--c:#FFE69C"><b>22</b><span>Friday, January</span><h3>Charge everything</h3></li>
+        <li class="sheet " style="--c:#00E05A"><b>23</b><span>Saturday, January</span><h3>The event begins</h3><p>Day one at Rishihood University, Sonipat.</p></li>
+        <li class="sheet " style="--c:#FF8C00"><b>24</b><span>Sunday, January</span><h3>Final presentations</h3><p>Day two. Teams pitch to the jury in the evening.</p></li>
+        <li class="sheet " style="--c:#FFD200"><b>24</b><span>Sunday, January</span><h3>Winners announced</h3><p>At the closing ceremony.</p></li>
+      </ol>
+      <div class="binder" id="binder" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- RULES: read off a ruler -->
+  <section class="rules" id="rules" aria-labelledby="rules-title">
+    <div class="rules-stage" id="rules-stage">
+      <h2 id="rules-title">The rules</h2>
+      <ol class="track" id="track">
+        <li style="--c:#fff"><h3>Teams of 3-4</h3><p>Find your people before you register.</p></li>
+        <li style="--c:#FF73B0"><h3>Every college, every year</h3><p>First-years and final-years, from anywhere.</p></li>
+        <li style="--c:#fff"><h3>Make it here</h3><p>All work must be original and made during the event.</p></li>
+        <li style="--c:#00E05A"><h3>AI is allowed</h3><p>Use it for brainstorming, research and prototyping.</p></li>
+        <li style="--c:#fff"><h3>Any tool goes</h3><p>Design tools, no-code tools, whatever gets it built.</p></li>
+        <li style="--c:#00CDFF"><h3>How it is judged</h3><p>UX understanding, research, usability, innovation and prototype quality.</p></li>
+      </ol>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <p class="reading" aria-hidden="true"><span id="reading">0.0 cm</span></p>
+    </div>
+  </section>
+
+  <!-- FAQ: folded notes -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions, unfolded</h2>
+    <div class="notes">
+      <details><summary>Do I need to know how to code?</summary><p>No. A clickable prototype made in Figma, Framer or a no-code tool is a complete entry. If you do code, that works too.</p></details>
+      <details><summary>Is it only for designers?</summary><p>No. It is for people who design, people who build and people who keep asking why. You need curiosity about how products work, not a design title.</p></details>
+      <details><summary>Can first-year students take part?</summary><p>Yes. It is open to all colleges and all years.</p></details>
+      <details><summary>How many people are in a team?</summary><p>Three or four.</p></details>
+      <details><summary>Can we start before the event?</summary><p>Form your team and practise as much as you like, but the work you submit must be original and made during the event.</p></details>
+      <details><summary>Can we use AI tools?</summary><p>Yes, for brainstorming, research and prototyping. You will still have to explain your decisions to the jury.</p></details>
+      <details><summary>Does everyone need a laptop?</summary><p>No. At least one laptop per team is enough.</p></details>
+      <details><summary>Will anyone help us if we get stuck?</summary><p>Yes. Mentors and volunteers are around during the event.</p></details>
+      <details><summary>What do we hand in at the end?</summary><p>A redesigned experience with a working prototype or MVP, and a pitch to the jury covering your insights and decisions.</p></details>
+      <details><summary>When do registrations open?</summary><p>In January 2027. They close on 20 January, and the event is on 23 and 24 January.</p></details>
+    </div>
+    <div class="ask">
+      <h3>Still wondering?</h3>
+      <p>Write to <a href="mailto:gdg@rishihood.edu.in">gdg@rishihood.edu.in</a></p>
+      <a class="btn" data-register="Register on Unstop"><span>Registrations opening soon</span></a>
+    </div>
+  </section>
 </main>
 <script src="script.js"></script>
 <script src="about.js"></script>
 <script src="last.js"></script>
 <script src="challenge.js"></script>
+<script src="join.js"></script>
+<script src="timeline.js"></script>
+<script src="rules.js"></script>
 </body>
 </html>

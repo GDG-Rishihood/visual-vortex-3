@@ -113,6 +113,18 @@ const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.t
 const target = () => progress(vortex);
 const near = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 
+/* Scenes that stay pinned while you scroll. draw(u) gets the distance scrolled into the section, in screens. */
+const scenes = [];
+function pinned(el, screens, draw) {
+  let u = 0, fresh = true;
+  scenes.push((time, k) => {
+    if (!near(el)) { fresh = true; return; }
+    const to = -el.getBoundingClientRect().top / (el.offsetHeight / screens);
+    u = fresh ? to : lerp(u, to, k); fresh = false;
+    draw(u, time);
+  });
+}
+
 function frame(time) {
   if (reduced.matches) return;
   // ease towards the scroll position, at the same speed on any refresh rate
@@ -125,6 +137,7 @@ function frame(time) {
   if (window.aboutFrame) aboutFrame(time, k);
   if (window.lastFrame) lastFrame(time, k);
   if (window.challengeFrame) challengeFrame(time, k);
+  for (const scene of scenes) scene(time, k);
   requestAnimationFrame(frame);
 }
 

@@ -9,7 +9,8 @@
   // [wall, floor] for each step; each new sheet slides in from the next side
   const SHEETS = [['#FF73B0', '#FED7D7'], ['#FF73B0', '#FED7D7'], ['#FFE69C', '#FFA700'], ['#C0F7BE', '#00E05A'], ['#1F87FC', '#00CDFF'], ['#FFA700', '#FFE69C'], ['#FFD200', '#FF8C00']];
   const INTRO = .17, STEP = (1 - INTRO) / 6;
-  let W = 0, H = 0, S = 1, q = 0, fresh = true, now = 0, d = 240, step = -1, x = 0, y = 0;
+  const nextStage = $('#join-stage');
+  let W = 0, H = 0, S = 1, q = 0, went = 0, hold = 0, fresh = true, now = 0, d = 240, step = -1, x = 0, y = 0;
 
   function measure() {
     W = stage.clientWidth; H = stage.clientHeight;
@@ -85,10 +86,25 @@
       door.classList.toggle('open', step === 6); door.classList.remove('bonk');
       door.setAttribute('aria-label', step < 5 ? 'Push the door' : 'Push the redesigned door');
     }
-    const f = s - Math.floor(s), quiet = step < 6 && s > 0 && f > .86;
+    walkThrough();
+    const f = s - Math.floor(s), quiet = hold > .03 || step < 6 && s > 0 && f > .86;
     copy.forEach((el, i) => el.classList.toggle('on', i === step && !quiet && (i > 0 ? s > i - 1 + .02 : q > .075 && s < -.06)));
     props.forEach(el => el.classList.toggle('on', +el.dataset.in === step && !quiet && s > step - 1 + .05));
     if (step === 6) confetti();
+  }
+
+  /* After the pitch the camera goes through the doorway, and the next scene is what you see inside it */
+  function walkThrough() {
+    door.classList.toggle('wide', hold > .01);
+    g.canvas.style.transform = '';
+    if (hold <= 0) { nextStage.style.clipPath = 'inset(50%)'; return; }
+    if (hold >= .92) { nextStage.style.clipPath = 'none'; set.style.visibility = 'hidden'; return; }
+    const t = hold / .92, e = t * t * (3 - 2 * t), z = Math.exp(e * Math.log(Math.max(W / d, H / d / 1.9) * 1.25));
+    const px = x, py = y - d * .95, mx0 = lerp(px, W / 2, e), my0 = lerp(py, H / 2, e);
+    g.canvas.style.transform = `translate(${mx0 - px * z}px, ${my0 - py * z}px) scale(${z})`;
+    set.style.transform = `translate(${mx0 - x}px, ${my0 + d * .95 * z - y}px) scale(${z})`;
+    const half = (d / 2 - 8) * z, left = mx0 - half + half * 2 * .42 * (1 - seg(hold, 0, .3));
+    nextStage.style.clipPath = `inset(${Math.max(0, my0 - (d * .95 - 8) * z)}px ${Math.max(0, W - mx0 - half)}px ${Math.max(0, H - my0 - d * .95 * z)}px ${Math.max(0, left)}px)`;
   }
 
   door.addEventListener('click', () => {
@@ -97,16 +113,17 @@
   });
 
   window.challengeFrame = (time, k) => {
-    if (!near(sec)) { fresh = true; return; }
-    const to = progress(sec);
-    q = fresh ? to : lerp(q, to, k); fresh = false; now = time;
+    const r = sec.getBoundingClientRect(), span = r.height - 2 * innerHeight;
+    if (!near(sec)) { fresh = true; nextStage.style.clipPath = r.bottom <= 0 ? 'none' : 'inset(50%)'; return; }
+    went = fresh ? -r.top : lerp(went, -r.top, k); fresh = false; now = time;
+    q = clamp(went / span); hold = clamp((went - span) / innerHeight);
     render();
   };
 
-  function begin() { fresh = true; if (!reduced.matches) measure(); }
+  function begin() { fresh = true; if (reduced.matches) nextStage.removeAttribute('style'); else measure(); }
   addEventListener('resize', begin);
   reduced.addEventListener('change', begin);
   begin();
   // for checking a single moment while testing: challengeAt(0.45)
-  window.challengeAt = (v, time = 4000) => { q = v; now = time; render(); };
+  window.challengeAt = (v, time = 4000, h = 0) => { q = v; hold = h; now = time; render(); };
 })();

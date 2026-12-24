@@ -1,0 +1,27 @@
+/* ---------- Timeline: a tear-off calendar the size of the screen ---------- */
+.time { position: relative; z-index: 1; height: 1000vh; margin-top: -200vh; pointer-events: none; }
+.time-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.time-title { position: absolute; z-index: 11; left: 50%; top: 15px; translate: -50%; margin: 0; padding: 9px 18px 3px; background: #fff; border: 3px solid var(--ink); font: 400 26px/1.1 var(--display); }
+.sheets { list-style: none; margin: 0; padding: 0; }
+.sheet { position: absolute; inset: 40px 0 0; display: grid; align-content: center; justify-items: center; text-align: center; padding: 44px 16px 10px; background: linear-gradient(#0000 calc(100% - 14px), #00000024 0), var(--c); border-top: 4px solid var(--ink); will-change: transform; }
+.sheet > b { font: 400 min(50vh, 44vw)/.78 var(--display); padding-top: .09em; letter-spacing: -.01em; -webkit-text-stroke: .075em #fff; paint-order: stroke fill; filter: drop-shadow(.02em .035em .015em #00000040); }
+.sheet > span { padding: 6px 14px; margin-top: 10px; background: var(--ink); color: #fff; font-size: clamp(16px, 1.5vw, 21px); }
+.sheet h3 { margin: 22px 0 0; font: 400 min(6.4vw, 10.5vh, 92px)/.95 var(--display); text-wrap: balance; }
+.sheet p { margin-top: 10px; font-size: clamp(17px, 1.6vw, 23px); text-wrap: balance; }
+.binder { position: absolute; z-index: 10; inset: 0 0 auto; height: 78px; background: radial-gradient(circle at 50% 78%, #fff 0 8px, #000 8.5px 12px, #0000 12.5px) 50% 0 / 78px 100%, #FE2B27; border-bottom: 4px solid var(--ink); box-shadow: 0 8px 4px #00000030; }
+html:not(.still) .sheet h3 { transform: scale(1.5) rotate(-6deg); opacity: 0; }
+html:not(.still) .sheet.on h3 { transform: none; opacity: 1; transition: transform .42s var(--land), opacity .1s; }
+html:not(.still) .time-stage { visibility: hidden; }
+@media (max-width: 760px) {
+  .time-title { top: 92px; }
+  .sheet > b { font-size: min(34vh, 58vw); }
+  .sheet:first-child > b { font-size: min(34vh, 46vw); }
+  .sheet h3 { font-size: min(11.5vw, 8vh); }
+}
+.still .time { height: auto; margin: 0; }
+.still .time-stage { position: static; height: auto; padding: 72px 18px; background: #FE2B27; border-top: 4px solid var(--ink); }
+.still .time-title { position: static; translate: none; width: max-content; margin: 0 auto 36px; }
+.still .binder { display: none; }
+.still .sheets { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); max-width: 1180px; margin: 0 auto; }
+.still .sheet { position: static; padding: 24px 16px; border: 4px solid var(--ink); align-content: start; }
+.still .sheet > b { font-size: 96px; line-height: .95; } .still .sheet h3 { font-size: 34px; }

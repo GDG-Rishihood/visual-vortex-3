@@ -1,7 +1,7 @@
 /* ---------- The challenge: one bad door, fixed in six steps ---------- */
-.challenge { position: relative; height: 1000vh; margin-top: -200vh; }
+.challenge { position: relative; height: 1100vh; margin-top: -200vh; }
 .ch-stage { --d: 240px; --x: 68vw; --y: 84vh; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; }
-#ch-paper { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ch-paper { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 0; }
 
 /* Words */
 .ch-copy { position: absolute; left: clamp(28px, 7vw, 120px); top: 50%; width: min(36vw, 560px); margin: 0; padding: 0; list-style: none; display: grid; align-items: center; translate: 0 -50%; }
@@ -43,6 +43,7 @@ html:not(.still) .ch-copy > .on > :nth-child(3) { transition-delay: .14s; }
 :is([data-step="4"], [data-step="5"], [data-step="6"]) .plate { scale: 1; }
 :is([data-step="4"], [data-step="5"], [data-step="6"]) .leaf::before, :is([data-step="4"], [data-step="5"], [data-step="6"]) .leaf::after { right: 42%; }
 .door.open .leaf { transform: rotateY(68deg); }
+.door.wide .leaf { transform: rotateY(89deg); }
 .door.bonk .leaf { animation: bonk .45s linear; }
 @keyframes bonk { 15% { transform: rotateY(5deg) translateX(3px); } 35% { transform: rotateY(-3deg) translateX(-5px); } 55% { transform: rotateY(2deg) translateX(3px); } 75% { transform: translateX(-2px); } }
 
