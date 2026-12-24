@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="last.css">
+<link rel="stylesheet" href="challenge.css">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.remove('still')</script>
 </head>
 <body>
@@ -139,9 +140,59 @@
       </div>
     </div>
   </section>
+
+  <!-- THE CHALLENGE: a door with a PUSH sign and a pull handle goes through the six steps -->
+  <section class="challenge" id="challenge" aria-labelledby="ch-title">
+    <div class="ch-stage" id="ch-stage" data-step="0">
+      <canvas id="ch-paper" aria-hidden="true"></canvas>
+      <div class="set" id="ch-set">
+        <button class="door" id="door" type="button" aria-label="Push the door">
+          <span class="hole"></span>
+          <span class="leaf"><i class="tape"></i><i class="tape"></i><b class="sign">PUSH</b><span class="pull"></span><span class="plate">PUSH</span></span>
+          <span class="sel"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div aria-hidden="true">
+        <div class="prop user u1" data-in="1" style="--px:-0.05;--py:0.95;--r:0deg;--n:0"><div class="peer" style="--c:#FFD200"><i></i><span>User 1</span></div></div>
+        <div class="prop user u2" data-in="1" style="--px:0.1;--py:1.25;--r:0deg;--n:1"><div class="peer" style="--c:#00E05A"><i></i><span>User 2</span></div></div>
+        <div class="prop shout" data-in="1" style="--px:0.82;--py:2.0;--r:9deg;--n:2">Bonk!</div>
+        <div class="prop note" data-in="2" style="--px:-0.98;--py:1.68;--r:-7deg;--n:0">9 out of 10 pushed</div>
+        <div class="prop note"  data-in="2" style="--c:#FF73B0;--px:0.98;--py:1.78;--r:6deg;--n:1">"I thought it was locked"</div>
+        <div class="prop note" data-in="2" style="--c:#00CDFF;--px:-0.94;--py:0.72;--r:5deg;--n:2">The handle says pull</div>
+        <div class="prop note" data-in="2" style="--c:#00E05A;--px:0.96;--py:0.8;--r:-5deg;--n:3">Next door: flat plate, zero bonks</div>
+        <div class="prop sketch" data-in="3" style="--px:-0.96;--py:1.66;--r:-8deg;--n:0"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="47" rx="24" ry="8"/><path d="M6 47V14M54 47V14M30 55V22M30 39V6"/><ellipse cx="30" cy="14" rx="24" ry="8"/></svg>Revolving?</div>
+        <div class="prop sketch" data-in="3" style="--px:0.98;--py:1.72;--r:7deg;--n:1"><svg viewBox="0 0 60 60"><path d="M6 56V6h48v50M6 12h48M12 12c0 14-2 28 4 44M20 12c2 14-2 30 3 44M40 12c-2 14 2 30-3 44M48 12c0 14 2 28-4 44"/></svg>Curtain?</div>
+        <div class="prop sketch" data-in="3" style="--px:-0.92;--py:0.66;--r:6deg;--n:2"><svg viewBox="0 0 60 60"><path d="M14 56V6h32v50zM20 38h20v18H20zM27 46l-3-5v7a6 6 0 0 0 12 0v-7l-3 5z"/></svg>Cat flap?</div>
+        <div class="prop sketch pick" data-in="3" style="--px:0.96;--py:0.68;--r:-5deg;--n:3"><svg viewBox="0 0 60 60"><path d="M12 56V6h36v50zM36 22h8v18h-8z"/></svg>Flat plate</div>
+        <div class="prop swatches" data-in="4" style="--px:-0.92;--py:1.62;--r:-6deg;--n:0"><i style="--c:#00E05A"></i><i style="--c:#fff"></i><i style="--c:#000"></i></div>
+        <div class="prop chip" data-in="4" style="--c:#FFD200;--px:0.98;--py:1.18;--r:4deg;--n:1">Flat plate = push</div>
+        <div class="prop chip" data-in="4" style="--px:0;--py:2.12;--r:0deg;--n:2">Door / Final_v2</div>
+        <div class="prop chip" data-in="4" style="--px:-0.92;--py:0.7;--r:5deg;--n:3">No handle, no doubt</div>
+        <div class="prop chip" data-in="5" style="--c:#FF73B0;--px:-0.9;--py:1.74;--r:-8deg;--n:0">Figma</div>
+        <div class="prop chip" data-in="5" style="--c:#00CDFF;--px:0.9;--py:1.86;--r:7deg;--n:1">Framer</div>
+        <div class="prop chip" data-in="5" style="--px:-0.98;--py:1.12;--r:5deg;--n:2">HTML/CSS</div>
+        <div class="prop chip" data-in="5" style="--c:#00E05A;--px:0.96;--py:1.22;--r:-6deg;--n:3">Lovable</div>
+        <div class="prop chip" data-in="5" style="--c:#FFD200;--px:0.86;--py:0.6;--r:8deg;--n:4">V0</div>
+        <div class="prop chip" data-in="5" style="--c:#fff;--px:-0.92;--py:0.5;--r:-4deg;--n:5">Go on, push it</div>
+        <div class="prop paddle" data-in="6" style="--c:#FF73B0;--px:-0.98;--py:0.5;--r:-9deg;--n:0"><span>10</span></div>
+        <div class="prop paddle" data-in="6" style="--c:#00CDFF;--px:0.92;--py:0.62;--r:6deg;--n:1"><span>10</span></div>
+        <div class="prop paddle" data-in="6" style="--c:#fff;--px:1.42;--py:0.42;--r:12deg;--n:2"><span>9.9</span></div>
+        </div>
+      </div>
+      <ol class="ch-copy">
+        <li><p class="label"><span>The challenge</span></p><h2 id="ch-title">Fix what everyone puts up with</h2><p>Every team receives a real-world product scenario with friction points in the user journey.<span class="moving"> Take this door.</span></p></li>
+        <li><p class="label"><span>Step 1 of 6</span></p><h3>Problem reveal</h3><p>Understand a real product challenge and its context.</p></li>
+        <li><p class="label"><span>Step 2 of 6</span></p><h3>Research</h3><p>Study user flows, run quick user interviews, compare competing solutions and find the friction points.</p></li>
+        <li><p class="label"><span>Step 3 of 6</span></p><h3>Ideation</h3><p>Explore concepts, sketch flows and plan your redesigned experience.</p></li>
+        <li><p class="label"><span>Step 4 of 6</span></p><h3>Design</h3><p>Create high-fidelity UI screens focused on clarity, accessibility and usability.</p></li>
+        <li><p class="label"><span>Step 5 of 6</span></p><h3>Prototype</h3><p>Build a prototype or MVP with Figma, Framer, Lovable, V0, HTML/CSS or any tool you like.</p></li>
+        <li><p class="label"><span>Step 6 of 6</span></p><h3>Pitch</h3><p>Present your insights, decisions and prototype to the jury.</p></li>
+      </ol>
+    </div>
+  </section>
 </main>
 <script src="script.js"></script>
 <script src="about.js"></script>
 <script src="last.js"></script>
+<script src="challenge.js"></script>
 </body>
 </html>

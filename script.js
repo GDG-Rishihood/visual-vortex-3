@@ -124,6 +124,7 @@ function frame(time) {
   if (near(vortex)) { layout(); draw(time); }
   if (window.aboutFrame) aboutFrame(time, k);
   if (window.lastFrame) lastFrame(time, k);
+  if (window.challengeFrame) challengeFrame(time, k);
   requestAnimationFrame(frame);
 }
 

@@ -106,7 +106,8 @@
     // fetch the photos while the visitor is still a scene away
     if (!asked && near($('#about'))) { asked = true; $$('.print img').forEach(i => { i.loading = 'eager'; }); }
     if (!near(last)) { fresh = true; return; }
-    const to = progress(last);
+    // the last screen holds still while the next scene slides over it
+    const r = last.getBoundingClientRect(), to = clamp(-r.top / (r.height - 2 * innerHeight));
     q = fresh ? to : lerp(q, to, k); fresh = false; now = time;
     render();
   };

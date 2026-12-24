@@ -1,5 +1,5 @@
 /* ---------- Last edition: every print rides one spiral ---------- */
-.last { position: relative; height: 1050vh; margin-top: -200vh; }
+.last { position: relative; height: 1150vh; margin-top: -200vh; }
 .last-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #swirl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .prints { list-style: none; margin: 0; padding: 0; }
