@@ -6,7 +6,7 @@
 .menu::backdrop { background: none; }
 .menu[open] { display: flex; flex-direction: column; }
 .menu-top { flex: none; height: 75px; padding: 14px clamp(16px, 3vw, 36px); background: linear-gradient(#00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, linear-gradient(90deg, #00C9FB29 1px, transparent 1px) 0 0 / 25px 25px, #fff; }
-.menu-top a { display: inline-block; font: 26px/1 var(--display); text-decoration: none; background: #fff; border: 3px solid var(--ink); padding: 11px 14px 6px; }
+.menu-top a { width: max-content; }
 .menu-top button { position: absolute; }
 .menu nav { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .menu nav a { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 clamp(16px, 3vw, 36px); background: var(--c); border-top: 4px solid var(--ink); text-decoration: none; }
@@ -22,7 +22,7 @@
 .menu-top { transform: translateY(-102%); }
 .menu.in .menu-top, .menu.in nav a { transform: none; }
 @media (max-width: 760px) { .menu nav small { display: none; } .bar { padding-right: calc(16px + 82px); } .menu-btn, .menu-top button { padding: 0 13px; } }
-@media (max-width: 400px) { .bar-mark { font-size: 22px; padding: 13px 10px 8px; } .bar .btn:not([href]) span { padding-inline: 9px; font-size: 15px; } }
+@media (max-width: 400px) { .bar .btn:not([href]) span { padding-inline: 9px; font-size: 15px; } }
 [tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Footer ---------- */

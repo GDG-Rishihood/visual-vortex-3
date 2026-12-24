@@ -28,7 +28,8 @@ a { color: inherit; }
 /* Bar: arrives once the hero has gone down the hole */
 .bar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 3vw, 36px); transform: translateY(-110%); visibility: hidden; transition: transform .35s var(--ui), visibility .35s; }
 .bar.on { transform: none; visibility: visible; }
-.bar-mark { font: 26px/1 var(--display); text-decoration: none; background: #fff; border: 3px solid var(--ink); padding: 11px 14px 6px; }
+.bar-mark, .menu-top a { display: block; height: 46px; padding: 7px 11px; background: #fff; border: 3px solid var(--ink); border-radius: 4px; }
+.bar-mark img, .menu-top img { display: block; height: 26px; width: auto; }
 
 /* Stage */
 .vortex { height: 460vh; }

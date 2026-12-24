@@ -11,9 +11,9 @@
 .tabs .short::after { content: ''; width: 9px; height: 9px; margin: -4px 2px 0 10px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg; }
 .tabs .short[hidden] { display: none; }
 @media (hover: hover) { .tabs-in a:not([aria-current]):hover { background: #FFE69C; } }
-/* wide: the bar's name sits to the left of the strip and its sign to the right */
+/* wide: the bar's logo sits to the left of the strip and its sign to the right */
 @media (min-width: 761px) {
-  .bar-on .tabs { transform: translateX(112px); max-width: calc(100vw - var(--side) * 2 - 92px - 112px - 168px); }
+  .bar-on .tabs { transform: translateX(190px); max-width: calc(100vw - var(--side) * 2 - 92px - 190px - 168px); }
 }
 /* phones: a second row under the bar; at the very top and in the footer it moves up beside Menu */
 @media (max-width: 760px) {
@@ -25,13 +25,19 @@
 
 /* Room for it at the top of each scene */
 html:not(.still) .join .label { top: 78px; }
-.time-title { top: 92px; }
+/* the calendar's rings hang in a row of their own, below the nav */
+.binder { --row: 78px; height: calc(var(--row) + 18px); background: radial-gradient(circle at 50% var(--row), #fff 0 8px, #000 8.5px 12px, #0000 12.5px) 50% 0 / 78px 100%, #FE2B27; }
+.time-title { top: 110px; }
+.sheet { padding-top: 84px; }
 @media (max-width: 760px) {
   .says { top: 118px; } .say { margin-top: 62px; }
   .ch-copy { top: 118px; }
   html:not(.still) .join .label { top: 116px; }
-  .time-title { top: 124px; }
-  .binder { height: 116px; background-position: 50% 0; }
+  .time-title { top: 158px; }
+  .binder { --row: 127px; }
+  .sheet { padding-top: 130px; }
+  /* not a button yet, so on phones it leaves its place to the logo */
+  .bar .btn:not([href]) { display: none; }
   .rules h2 { top: max(130px, 16vh); }
   html:not(.still) .rows { top: calc(48% - var(--w) * 1.04 + 48px); }
   .faq, .foot { padding-top: 132px; }
@@ -60,4 +66,8 @@ section { --gap: 110; --over: 1; --h: 0px; --tall: calc((var(--base) + var(--gap
   html:not(.still) .join .label { top: 108px; }
   html:not(.still) .rows { top: calc(46% - var(--w) * 1.04 + 40px); }
   .rules h2 { top: 118px; }
+  html:not(.still) .sheet { padding-top: 168px; }
+  html:not(.still) .sheet > b { font-size: min(27vh, 46vw); }
+  html:not(.still) .sheet h3 { margin-top: 14px; }
 }
+.still .sheet { padding-top: 24px; }
