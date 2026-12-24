@@ -25,13 +25,24 @@
   .down::after { content: ''; width: 9px; height: 9px; margin-top: -5px; border: solid var(--ink); border-width: 0 3px 3px 0; rotate: 45deg; }
   html:not(.still) .down::after { animation: nudge 1.6s ease-in-out infinite; }
   .down:active { translate: -50% 2px; }
+  /* someone stands on it, and jumps at every tap */
+  .hopper { position: absolute; left: 6px; bottom: calc(100% + 2px); width: 34px; height: 38px; fill: #000; overflow: visible; transform-origin: 50% 100%; }
+  .hopper .air, .hopper.up .rest { display: none; }
+  .hopper.up .air { display: inline; }
+  /* what it is thinking, beside its head */
+  .cloud { position: absolute; left: 58px; bottom: calc(100% + 5px); width: min(196px, calc(50vw + 9px)); height: 52px; display: grid; place-items: center; padding: 0 12px; font-size: 12.5px; line-height: 1.2; text-align: center; text-wrap: balance; white-space: normal; pointer-events: none; opacity: 0; transform: translate(-8px, 8px) scale(.3); transform-origin: -6% 85%; transition: transform .2s ease-in, opacity .14s .04s; }
+  .cloud.on { opacity: 1; transform: none; transition: transform .4s var(--land), opacity .1s; }
+  .cloud svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cloud span { position: relative; }
   /* the footer is the end of the page */
-  .down.end { transform: translateY(90px); visibility: hidden; }
+  .down.end { transform: translateY(130px); visibility: hidden; }
   .cue { display: none; }
   /* room for it at the bottom of the scenes */
-  html:not(.still) .people { bottom: 70px; }
-  html:not(.still) .hosts-copy { height: calc(31% + 26px); }
-  .reading span { bottom: 66px; }
+  html:not(.still) .people { bottom: 100px; }
+  html:not(.still) .hosts-copy { height: calc(31% + 60px); }
+  html:not(.still) .host p { font-size: 16px; line-height: 1.38; }
+  html:not(.still) .sheet { padding-bottom: 92px; }
+  .reading span { bottom: 112px; padding-block: 3px; }
 }
 @keyframes nudge { 50% { transform: translate(3px, 3px); } }
 /* the sheet that covers a jump */

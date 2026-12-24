@@ -57,7 +57,55 @@
 
   // phones: the button that is always there moves the page on by most of a screen
   const down = $('#down');
-  down.addEventListener('click', () => scrollBy({ top: innerHeight * .85, behavior: reduced.matches ? 'instant' : 'smooth' }));
+  down.addEventListener('click', () => {
+    scrollBy({ top: innerHeight * .85, behavior: reduced.matches ? 'instant' : 'smooth' });
+    if (!reduced.matches) hop();
+    think();
+  });
+
+  // crouch, jump, land; the button gives under the landing
+  const hopper = $('#hopper');
+  let jump, land;
+  function hop() {
+    jump?.cancel(); land?.cancel();
+    hopper.classList.add('up');
+    jump = hopper.animate([
+      { transform: 'scale(1.2, .7)', easing: 'cubic-bezier(.2, .7, .4, 1)' },
+      { transform: 'translateY(-58px) scale(.94, 1.08)', offset: .42, easing: 'cubic-bezier(.6, 0, .9, .4)' },
+      { transform: 'none', offset: .76 },
+      { transform: 'scale(1.25, .68)', offset: .85 },
+      { transform: 'none' }], 620);
+    land = down.animate([{ translate: '-50%' }, { translate: '-50%', offset: .76 }, { translate: '-50% 6px', offset: .85 }, { translate: '-50%' }], 620);
+    jump.onfinish = () => hopper.classList.remove('up');
+  }
+  /* What the character thinks about, one line after another. Keep each under about 40 letters: the cloud holds two rows. */
+  const THOUGHTS = [
+    'The largest design x tech hackathon!',
+    '600+ footfall last year',
+    'Are you coming this year?',
+    'Entry fee? Nope, it is free',
+    'Need to code? Not at all',
+    '₹75,000+ prize pool last year',
+    "Don't miss out!",
+    'No team? Come solo',
+    'Any college, any year',
+    '23-24 January. Save the date!',
+    'Hungry? Two meals are on us',
+    'Registrations close 20 January'
+  ];
+  const cloud = $('#cloud'), thought = $('#thought');
+  let next = 0, timer;
+  function think() {
+    clearTimeout(timer);
+    cloud.classList.remove('on');
+    timer = setTimeout(() => {
+      thought.textContent = THOUGHTS[next++ % THOUGHTS.length];
+      cloud.classList.add('on');
+      timer = setTimeout(() => { cloud.classList.remove('on'); timer = setTimeout(think, 1800); }, 3800);
+    }, 260);
+  }
+  timer = setTimeout(think, 1500);
+
   new IntersectionObserver(([e]) => down.classList.toggle('end', e.isIntersecting), { rootMargin: '0px 0px -35% 0px' }).observe(foot);
 
   // the tabs change width when the bar or the Summary button arrives
