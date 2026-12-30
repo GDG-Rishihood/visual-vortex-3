@@ -29,7 +29,7 @@
     { id: 'bonk', name: 'Bonk', hint: 'One got bonked by "The six steps".', in: '#challenge-short .brief-in', art: '<path d="M30 3l6 12 12-6-2 13 12 4-10 8 6 12-13-1-3 12-8-9-9 9-3-12-13 1 6-12L1 26l12-4-2-13 12 6Z" fill="#FE2B27"/><path d="M30 19v13M30 41v.1" stroke-width="6"/>' },
     { id: 'guitar', name: 'Guitar', hint: 'One is jamming at last year\'s event.', in: '#last-short .brief-in', art: '<path d="M33 30L50 9l5 4-17 22Z" fill="#8D5524"/><path d="M36 26q8 5 3 13-1 4-4 5-1 12-14 12Q6 55 6 42q1-11 12-13 2-5 7-6 6-1 11 3Z" fill="#FF8C00"/><circle cx="26" cy="38" r="5" fill="#000"/><path d="M12 46l8 7"/>' },
     { id: 'clock', name: 'Alarm clock', hint: 'One is ticking behind "The dates".', in: '#timeline-short .brief-in', art: '<path d="M17 48l-5 7M43 48l5 7"/><circle cx="14" cy="13" r="8" fill="#FF73B0"/><circle cx="46" cy="13" r="8" fill="#FF73B0"/><circle cx="30" cy="32" r="21" fill="#FFD200"/><path d="M30 20v12l8 6" fill="none" stroke-width="4"/>' },
-    { id: 'pizza', name: 'Pizza slice', hint: 'One is folded into a question about food.', in: '#faq', art: '<path d="M9 17L30 56 51 17Z" fill="#FFD200"/><path d="M6 17Q30-4 54 17q0 7-7 5-17-12-34 0-7 2-7-5Z" fill="#FF8C00"/><circle cx="25" cy="27" r="4" fill="#FE2B27"/><circle cx="36" cy="29" r="4" fill="#FE2B27"/><circle cx="30" cy="41" r="4" fill="#FE2B27"/>' },
+    { id: 'pizza', name: 'Pizza slice', hint: 'One is folded into a question about staying overnight.', in: '#faq', art: '<path d="M9 17L30 56 51 17Z" fill="#FFD200"/><path d="M6 17Q30-4 54 17q0 7-7 5-17-12-34 0-7 2-7-5Z" fill="#FF8C00"/><circle cx="25" cy="27" r="4" fill="#FE2B27"/><circle cx="36" cy="29" r="4" fill="#FE2B27"/><circle cx="30" cy="41" r="4" fill="#FE2B27"/>' },
     { id: 'swirl', name: 'Tiny vortex', hint: 'One is spinning at the very bottom.', in: '#well', art: '<circle cx="30" cy="30" r="25" fill="#1F87FC"/><path d="M30 30q4-5 8 0t-6 10-17-6 5-21 25 1 9 16-4 29" fill="none" stroke="#fff" stroke-width="5"/>' }
   ];
   const KEY = 'vv3-stickers';
@@ -74,7 +74,7 @@
     btn.classList.toggle('got', got);
     btn.setAttribute('aria-label', `${s.name} sticker${got ? ', found' : ''}`);
     btn.addEventListener('click', () => take(s, btn));
-    const home = s.id === 'pizza' ? $$('#faq details').find(d => /food/i.test(d.textContent)).querySelector('p') : $(s.in);
+    const home = s.id === 'pizza' ? $$('#faq details').find(d => /overnight/i.test(d.textContent)).querySelector('p') : $(s.in);
     // on a card's edge: goes with the card, so it moves when the card does
     const card = home.querySelector('.sum');
     (card || home).append(btn);

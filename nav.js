@@ -98,10 +98,9 @@
         'Need to code? Not at all',
         '₹75,000+ prize pool last year',
         before && "Don't miss out!",
-        'No team? Come solo',
+        'Got your team of 3-4?',
         'Any college, any year',
         before && '23-24 January. Save the date!',
-        'Hungry? Two meals are on us',
         open && 'Registrations close 20 January'
       ],
       about: ['"Serach"? Who designed that?', 'Broken buttons in, good ones out'],
@@ -110,7 +109,7 @@
       last: ['Say cheese!', 'You could be in the next photos'],
       timeline: [countdown(d), open && 'Registrations close 20 January'],
       rules: ['I measured it. Twice.', 'AI is allowed, by the way'],
-      faq: ['Good question!', 'Someone left food in a note...'],
+      faq: ['Good question!', 'Something is folded into a note...'],
       pass: ['Make one, then show it off', 'Raid the wardrobe!'],
       wall: ['Draw me something!', 'Stick figures are fine. I am one'],
       contact: ['Got a question? Ask us']

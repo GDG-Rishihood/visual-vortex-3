@@ -1,4 +1,4 @@
-/* The rules. Six cards stand on a ruler that slides under a red guide line. */
+/* The rules. Seven cards stand on a ruler that slides under a red guide line. */
 (() => {
   const stage = $('#rules-stage'), track = $('#track'), ruler = $('#ruler'), cards = [...track.children], reading = $('#reading');
   let W = 0, cm = 130, from = 0, to = 0, card = 420;
